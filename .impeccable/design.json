@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-06T00:00:00Z",
+  "title": "Design System: Vrajesh Nasit",
+  "extensions": {
+    "colorMeta": {
+      "signal-lime": { "role": "primary", "displayName": "Signal Lime", "canonical": "#c8f23a", "tonalRamp": ["#2a3608", "#435610", "#5e7816", "#7b9c1e", "#9cc426", "#c8f23a", "#dcf785", "#f1fcd2"] },
+      "forest": { "role": "secondary", "displayName": "Deep Forest", "canonical": "#0e2a1f", "tonalRamp": ["#061510", "#0e2a1f", "#1a4434", "#29604b", "#3d7f65", "#5fa185", "#9cc8b4", "#d8ece2"] },
+      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0b1410", "tonalRamp": ["#050a08", "#0b1410", "#1d2a24", "#34433b", "#526157", "#76857b", "#a9b5ad", "#dde4df"] },
+      "ground": { "role": "neutral", "displayName": "Cool Paper", "canonical": "#f4f6ef", "tonalRamp": ["#2e322a", "#4c5246", "#6c7464", "#8f9886", "#b5bdab", "#d6dccd", "#e9eee1", "#f4f6ef"] },
+      "muted": { "role": "neutral", "displayName": "Field Grey-Green", "canonical": "#46524b", "tonalRamp": ["#1c221f", "#2f3832", "#46524b", "#5e6b63", "#7a877f", "#9ca69f", "#c3cac5", "#e6eae7"] },
+      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "rgb(11 20 16 / 0.18)", "tonalRamp": ["rgb(11 20 16 / 0.9)", "rgb(11 20 16 / 0.7)", "rgb(11 20 16 / 0.5)", "rgb(11 20 16 / 0.35)", "rgb(11 20 16 / 0.25)", "rgb(11 20 16 / 0.18)", "rgb(11 20 16 / 0.1)", "rgb(11 20 16 / 0.05)"] },
+      "white": { "role": "neutral", "displayName": "White", "canonical": "#ffffff", "tonalRamp": ["#262626", "#404040", "#5e5e5e", "#808080", "#a3a3a3", "#c7c7c7", "#e8e8e8", "#ffffff"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero statement; About h1, contact heading and 404 heading share the register." },
+      "headline": { "displayName": "Headline", "purpose": "Section heads across 7 of 12 columns; project names, band and facts heads step down from it." },
+      "title": { "displayName": "Title", "purpose": "Project index names and role titles; toolkit terms and step titles at 1.25rem." },
+      "tagline": { "displayName": "Tagline", "purpose": "Muted one-line project subtitle and shelf caption lead." },
+      "lede": { "displayName": "Lede", "purpose": "Hero supporting sentence and About lede." },
+      "body": { "displayName": "Body", "purpose": "Running copy with tabular numerals, 54 to 62ch measure." },
+      "button": { "displayName": "Button", "purpose": "All button labels." },
+      "label": { "displayName": "Label", "purpose": "README terms (Problem, Build, Scope) and About meta labels; sentence case, never above a heading." },
+      "mono": { "displayName": "Mono", "purpose": "Stack chips, index stacks, dates, toolkit lists and frame-bar URLs only." }
+    },
+    "shadows": [],
+    "motion": [
+      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "CSS ease for header retint (0.35s), nav underline (0.3s), button icon nudge (0.3s), index row fill (0.25s) and frame image scale (0.6s)." },
+      { "name": "smooth-scroll", "value": "Lenis { lerp: 0.1, smoothWheel: true } on the GSAP ticker", "purpose": "The only smooth-scroll engine; anchors scroll through it with a header offset over 1.1s. Not started under reduced motion." },
+      { "name": "hero-intro", "value": "words yPercent 115 -> 0, 1.1s, stagger 0.07, expo.out; then supporting items y 20 -> 0 with opacity, 0.9s, stagger 0.1", "purpose": "Composed first-viewport entrance on Home and About." },
+      { "name": "heading-split", "value": "words yPercent 115 -> 0, 0.9s, stagger 0.045, expo.out, once at top 88%", "purpose": "Word-by-word section heading reveal." },
+      { "name": "reveal", "value": "y 22, opacity 0 -> final, 0.8s, expo.out, once at top 90%", "purpose": "Supporting copy and action groups." },
+      { "name": "stagger", "value": "children y 18, opacity 0 -> final, 0.7s, stagger 0.07, expo.out, once", "purpose": "Index rows, roles, toolkit and steps." },
+      { "name": "panel-recede", "value": "scale 0.965, opacity 0.35, scrubbed while the next panel travels from bottom to header", "purpose": "Stacking sticky project panels at 1000px by 760px and up." },
+      { "name": "preview-follow", "value": "gsap.quickTo x/y 0.45s power3.out; opacity 0.2s", "purpose": "Cursor-following index preview on fine pointers." },
+      { "name": "shelf-glide", "value": "scrollLeft momentum from drag velocity x 320, 0.7s, expo.out", "purpose": "Mouse-drag release on the About shelf; skipped under reduced motion." },
+      { "name": "reduced-motion", "value": "no Lenis, no GSAP timelines, transitions 0.01ms, final states rendered", "purpose": "Accessibility baseline; switching the OS preference reloads the page." }
+    ],
+    "breakpoints": [
+      { "name": "compact", "value": "560px" },
+      { "name": "role-stack", "value": "700px" },
+      { "name": "hero-auto", "value": "720px" },
+      { "name": "grid-collapse", "value": "999px" },
+      { "name": "pin-panels", "value": "min-width 1000px and min-height 760px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "Ink block with lime text; the default action on lime and ground.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Open live app <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" d=\"M6 18L18 6M18 15V6H9\"/></svg></a>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border: 1px solid var(--ink, #0b1410); background: var(--ink, #0b1410); color: var(--lime, #c8f23a); font: 600 1rem/1 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; text-decoration: none; border-radius: 0; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; } .ds-btn .ds-icon { width: 1.15em; height: 1.15em; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: var(--forest, #0e2a1f); border-color: var(--forest, #0e2a1f); } .ds-btn:hover .ds-icon { transform: translate(2px, -2px); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid var(--ink, #0b1410); outline-offset: 3px; }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action beside a primary button on lime and ground.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Email me <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" d=\"M6 18L18 6M18 15V6H9\"/></svg></a>",
+      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border: 1px solid var(--ink, #0b1410); background: transparent; color: var(--ink, #0b1410); font: 600 1rem/1 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; text-decoration: none; border-radius: 0; transition: background-color 0.2s, color 0.2s, border-color 0.2s; } .ds-btn-ghost .ds-icon { width: 1.15em; height: 1.15em; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-ghost:hover { background: var(--ink, #0b1410); color: var(--lime, #c8f23a); } .ds-btn-ghost:hover .ds-icon { transform: translate(2px, -2px); } .ds-btn-ghost:active { transform: translateY(1px); } .ds-btn-ghost:focus-visible { outline: 3px solid var(--ink, #0b1410); outline-offset: 3px; }"
+    },
+    {
+      "name": "Lime Button (on forest)",
+      "kind": "button",
+      "refersTo": "button-lime",
+      "description": "Primary action inside the forest contact section.",
+      "html": "<div class=\"ds-forest\"><button class=\"ds-btn-lime\" type=\"button\">Copy email</button></div>",
+      "css": ".ds-forest { background: var(--forest, #0e2a1f); padding: 24px; } .ds-btn-lime { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border: 1px solid var(--lime, #c8f23a); background: var(--lime, #c8f23a); color: var(--ink, #0b1410); font: 600 1rem/1 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; border-radius: 0; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; } .ds-btn-lime:hover { background: #fff; border-color: #fff; } .ds-btn-lime:active { transform: translateY(1px); } .ds-btn-lime:focus-visible { outline: 3px solid var(--lime, #c8f23a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Outline Light Button (on forest)",
+      "kind": "button",
+      "refersTo": "button-outline-light",
+      "description": "Secondary links (LinkedIn, GitHub) on the forest close.",
+      "html": "<div class=\"ds-forest-2\"><a class=\"ds-btn-outline-light\" href=\"#\">GitHub</a></div>",
+      "css": ".ds-forest-2 { background: var(--forest, #0e2a1f); padding: 24px; } .ds-btn-outline-light { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border: 1px solid color-mix(in srgb, #f4f6ef 45%, transparent); background: transparent; color: var(--ground, #f4f6ef); font: 600 1rem/1 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; text-decoration: none; border-radius: 0; transition: background-color 0.2s, color 0.2s, border-color 0.2s; } .ds-btn-outline-light:hover { background: var(--ground, #f4f6ef); border-color: var(--ground, #f4f6ef); color: var(--ink, #0b1410); } .ds-btn-outline-light:focus-visible { outline: 3px solid var(--lime, #c8f23a); outline-offset: 3px; }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "refersTo": "nav-cta",
+      "description": "Sticky tone-following header with growing underlines and an ink Contact CTA (shown on lime).",
+      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\">Vrajesh Nasit</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Experience</a><a href=\"#\">About</a><a class=\"ds-nav-cta\" href=\"#\">Contact</a></nav></header>",
+      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding-inline: 24px; background: var(--lime, #c8f23a); color: var(--ink, #0b1410); border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); } .ds-brand { font: 700 1.125rem \"Funnel Display Variable\", \"Helvetica Neue\", Arial, sans-serif; letter-spacing: -0.03em; color: inherit; text-decoration: none; } .ds-nav { display: flex; align-items: center; gap: 28px; font: 500 0.9375rem \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; } .ds-nav a { color: inherit; text-decoration: none; padding-block: 6px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover, .ds-nav a[aria-current=\"page\"] { background-size: 100% 1.5px; } .ds-nav a:focus-visible { outline: 3px solid var(--ink, #0b1410); outline-offset: 3px; } .ds-nav .ds-nav-cta { padding: 8px 14px; background: var(--ink, #0b1410); color: var(--lime, #c8f23a); background-image: none; transition: background-color 0.2s; } .ds-nav .ds-nav-cta:hover { background: var(--forest, #0e2a1f); }"
+    },
+    {
+      "name": "Stack Chip",
+      "kind": "chip",
+      "refersTo": "stack-chip",
+      "description": "Static mono technology chip with an ink hairline.",
+      "html": "<ul class=\"ds-stack\"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li></ul>",
+      "css": ".ds-stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-stack li { padding: 5px 10px; border: 1px solid var(--ink, #0b1410); color: var(--ink, #0b1410); font: 400 0.8125rem/1.2 \"JetBrains Mono Variable\", ui-monospace, Menlo, Consolas, monospace; border-radius: 0; }"
+    },
+    {
+      "name": "Live Tag",
+      "kind": "chip",
+      "refersTo": "live-tag",
+      "description": "Ink chip with a lime dot: the running / live status language, reused by the future agents feed.",
+      "html": "<a class=\"ds-live\" href=\"#\"><span class=\"ds-live-dot\" aria-hidden=\"true\"></span>Live</a>",
+      "css": ".ds-live { display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px; background: var(--ink, #0b1410); color: var(--ground, #f4f6ef); font: 600 0.8125rem/1.2 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; text-decoration: none; border-radius: 0; } .ds-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime, #c8f23a); } .ds-live:hover { background: var(--forest, #0e2a1f); color: var(--lime, #c8f23a); } .ds-live:focus-visible { outline: 3px solid var(--ink, #0b1410); outline-offset: 3px; }"
+    },
+    {
+      "name": "Project Frame",
+      "kind": "card",
+      "refersTo": "frame-bar",
+      "description": "Signature: a live project screenshot in square browser chrome with a lime URL bar and Live tag.",
+      "html": "<a class=\"ds-frame\" href=\"#\"><span class=\"ds-frame-bar\"><span>bindbench.vercel.app</span><span class=\"ds-frame-live\"><span class=\"ds-frame-dot\"></span>Live</span></span><span class=\"ds-frame-shot\"></span></a>",
+      "css": ".ds-frame { display: block; max-width: 520px; border: 1px solid var(--ink, #0b1410); background: #fff; color: var(--ink, #0b1410); text-decoration: none; overflow: hidden; } .ds-frame-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--ink, #0b1410); background: var(--lime, #c8f23a); font: 400 0.75rem/1.2 \"JetBrains Mono Variable\", ui-monospace, Menlo, Consolas, monospace; } .ds-frame-live { display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px; background: var(--ink, #0b1410); color: var(--ground, #f4f6ef); font: 600 0.8125rem/1.2 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; } .ds-frame-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime, #c8f23a); } .ds-frame-shot { display: block; aspect-ratio: 16 / 9; background: linear-gradient(#f4f6ef, #f4f6ef) 16px 16px / 40% 10px no-repeat, linear-gradient(rgb(11 20 16 / 0.18), rgb(11 20 16 / 0.18)) 16px 44px / 90% 1px no-repeat, #fff; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); } .ds-frame:hover .ds-frame-shot { transform: scale(1.015); } .ds-frame:focus-visible { outline: 3px solid var(--ink, #0b1410); outline-offset: 3px; }"
+    },
+    {
+      "name": "Project Index Row",
+      "kind": "custom",
+      "refersTo": "index-row-hover",
+      "description": "Ruled four-column row that fills lime on hover or focus-within.",
+      "html": "<ul class=\"ds-index\"><li class=\"ds-index-row\"><h3>BindBench</h3><p>Screening workbench that ranks compounds against protein targets.</p><p class=\"ds-index-stack\">Next.js · TypeScript · PostgreSQL</p><a class=\"ds-index-link\" href=\"#\">Source</a></li></ul>",
+      "css": ".ds-index { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink, #0b1410); color: var(--ink, #0b1410); font-family: \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; } .ds-index-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, 1.6fr) 6rem; align-items: baseline; gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid rgb(11 20 16 / 0.18); transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-index-row h3 { margin: 0; font: 600 1.5rem/1 \"Funnel Display Variable\", \"Helvetica Neue\", Arial, sans-serif; letter-spacing: -0.03em; } .ds-index-row p { margin: 0; color: var(--muted, #46524b); font-size: 1rem; } .ds-index-row .ds-index-stack { color: inherit; font: 400 0.8125rem/1.5 \"JetBrains Mono Variable\", ui-monospace, Menlo, Consolas, monospace; } .ds-index-link { justify-self: end; font-weight: 600; color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.28em; } .ds-index-link:hover { background: var(--ink, #0b1410); color: var(--lime, #c8f23a); text-decoration: none; } .ds-index-link:focus-visible { outline: 3px solid var(--ink, #0b1410); outline-offset: 3px; } .ds-index-row:hover, .ds-index-row:focus-within { background: var(--lime, #c8f23a); } .ds-index-row:hover p, .ds-index-row:focus-within p { color: var(--ink, #0b1410); }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Passing Build",
+    "overview": "The site reads like a product whose checks have all gone green. Signal lime is the colour of a passing build and a running service: it floods the first viewport, it lights the browser bar of every live project frame, and it is the dot inside every \"Live\" tag. Everything else is quiet engineering paper - an ink-on-cool-off-white sheet ruled with hairlines, square at every corner, set in a tight grotesk display face with tabular numerals throughout.\n\nDensity is editorial rather than dashboard: large display statements, a 12-column grid with generous section padding, and dense information only where it is data (the README-style project definitions, the project index, the role list, the toolkit). Proof is carried by real artifacts, not decoration: the owner's own product screenshots in framed browser chrome and one portrait, each raster carrying its provenance. There are no illustrations, no gradients-as-mood, no shadows. The system explicitly rejects the category default of a dark terminal with a neon accent and a grid of identical project cards; this world replaces the previous monsoon and peacock world entirely, and nothing from it carries forward.\n\nPages move through three tones only - lime field, ground sheet, forest close - and the sticky header retints itself to whichever tone is beneath it. Motion is choreographed but never required: Lenis is the only smooth-scroll engine, GSAP ScrollTrigger drives word-split heading reveals and the stacking project panels, and under reduced motion everything renders in its final state with native scrolling.",
+    "keyCharacteristics": [
+      "Drenched signal-lime first viewport; lime elsewhere means \"live / running / passing\".",
+      "Ink on cool off-white, closed by a deep forest section and footer.",
+      "Square corners and 1px hairline rules everywhere; the only circles are status dots.",
+      "Funnel Display headings, Hanken Grotesk text, JetBrains Mono strictly for data.",
+      "Projects shown as working artifacts: framed screenshot with a URL bar and Live tag, beside Problem / Build / Scope.",
+      "Choreographed scroll (Lenis + GSAP) that degrades to final states under reduced motion."
+    ],
+    "rules": [
+      { "name": "The Running Signal Rule", "body": "On ground sections lime appears only as live-artifact chrome or state: the frame bar, the Live dot, row hover, selection. As a field it is used full-bleed (hero, band, 404), never as a tinted panel or card fill.", "section": "colors" },
+      { "name": "The Three Tones Rule", "body": "Every section declares one tone - lime, ground or forest - and the header takes that tone as it scrolls under it. No fourth surface colour exists.", "section": "colors" },
+      { "name": "The Lime-Never-On-Paper Rule", "body": "Lime is never text on ground or white; it is text only on ink or forest.", "section": "colors" },
+      { "name": "The Mono Is Data Rule", "body": "JetBrains Mono is used only for technology stacks, toolkit lists, dates and URLs. Never for headings, labels, buttons or prose.", "section": "typography" },
+      { "name": "The Tight Display Rule", "body": "Every display and heading role is Funnel Display at 600 or heavier, tracked -0.02em to -0.035em, line-height at or under 1, with balanced wrapping. Headings sit directly on the page with no eyebrow or kicker above them.", "section": "typography" },
+      { "name": "The Hairline Rule", "body": "Structure is drawn with 1px lines - solid ink for object edges and section tops, translucent rule for row dividers. Never a shadow, glow or blur.", "section": "elevation" },
+      { "name": "The Square Corner Rule", "body": "Nothing is rounded except a status dot. A rounded rectangle anywhere is a defect.", "section": "shapes" }
+    ],
+    "dos": [
+      "**Do** open with a full-bleed signal-lime field and close with forest; keep content sections on ground.",
+      "**Do** show work as a project frame: real owner-made screenshot, lime URL bar in mono, ink Live tag, 16:9 crop from the top left, with provenance kept beside the raster.",
+      "**Do** use the ink Live chip with a lime dot for anything that is running or live, including future agent status.",
+      "**Do** draw structure with 1px ink rules and rgb(11 20 16 / 0.18) row hairlines, at square corners.",
+      "**Do** set headings in Funnel Display at 600 to 650 with -0.02em to -0.035em tracking and balanced wrapping.",
+      "**Do** reveal headings word by word with expo-out from 115% below, once, and render every final state immediately under reduced motion.",
+      "**Do** keep Lenis as the only smooth-scroll engine and route in-page anchors through it with the header offset."
+    ],
+    "donts": [
+      "**Don't** use box shadows, glows or blurs; depth is tone, hairlines and stacking.",
+      "**Don't** round any corner other than a status dot.",
+      "**Don't** use JetBrains Mono outside stacks, toolkit lists, dates and URLs.",
+      "**Don't** set lime text on ground or white, or use lime as a tinted card or panel fill.",
+      "**Don't** put eyebrows, kickers or uppercase labels above headings.",
+      "**Don't** build a dark terminal theme with a neon accent, or a grid of identical project cards.",
+      "**Don't** bring back any monsoon, peacock, Krishna or devotional imagery from the previous world.",
+      "**Don't** use stock, generated or illustrative imagery; rasters are the owner's own screenshots and portrait."
+    ]
+  }
+}
