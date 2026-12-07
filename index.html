@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PCEVZKD3KG"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PCEVZKD3KG');
+  </script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vrajesh Nasit - Software Engineer</title>
+  <meta name="description" content="Vrajesh Nasit is a software engineer with design in mind. AI applications, fintech tools and real-time systems, each with a live app and public source.">
+  <meta property="og:title" content="Vrajesh Nasit - Software Engineer">
+  <meta property="og:description" content="Software engineer with design in mind. AI applications, fintech tools and real-time systems.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://vrajesh-works.github.io/">
+  <meta name="theme-color" content="#c8f23a">
+  <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
+  <link rel="canonical" href="https://vrajesh-works.github.io/">
+  <script>
+    document.documentElement.classList.add('js');
+    setTimeout(function () { document.documentElement.classList.add('ready'); }, 2500);
+  </script>
+  <link rel="stylesheet" href="/src/styles/main.css">
+  <script type="module" src="/src/scripts/main.ts"></script>
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+    <symbol id="i-up-right" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M6 18L18 6M18 15V6H9"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M12 4L12 20M6 14L12 20L18 14"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><g fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"><path d="M12 22H15C17.8284 22 19.2426 22 20.1213 21.1213C21 20.2426 21 18.8284 21 16V11C21 8.17157 21 6.75736 20.1213 5.87868C19.2426 5 17.8284 5 15 5H12C9.17157 5 7.75736 5 6.87868 5.87868C6 6.75736 6 8.17157 6 11V16C6 18.8284 6 20.2426 6.87868 21.1213C7.75736 22 9.17157 22 12 22Z"/><path d="M6 19C4.34315 19 3 17.6569 3 16V10C3 6.22876 3 4.34315 4.17157 3.17157C5.34315 2 7.22876 2 11 2H15C16.6569 2 18 3.34315 18 5"/></g></symbol>
+  </svg>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header" data-tone="lime">
+    <div class="wrap">
+      <a class="brand" href="/" aria-label="Vrajesh Nasit, home">Vrajesh Nasit</a>
+      <nav class="nav" aria-label="Main">
+        <a href="#work">Work</a>
+        <a class="nav-hide-sm" href="#experience">Experience</a>
+        <a href="/about.html">About</a>
+        <a class="nav-cta" href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero" data-tone="lime" aria-labelledby="hero-title">
+      <div class="wrap">
+        <h1 id="hero-title" data-hero data-hero-title>Software engineer with design in mind.</h1>
+        <div class="hero-foot grid">
+          <div class="hero-lede" data-hero>
+            <p>I build AI applications, fintech tools and real-time systems, and I care how they feel to use.</p>
+            <div class="hero-actions">
+              <a class="btn" href="#work">See the work <svg class="icon" aria-hidden="true"><use href="#i-down"/></svg></a>
+              <a class="btn btn--ghost" href="mailto:nasit.v@northeastern.edu">Email me <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+            </div>
+          </div>
+          <div class="status" data-hero>
+            <span class="status-row"><span class="dot" aria-hidden="true"></span>Open to software engineering roles</span>
+            <span>Northeastern University</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="work" data-tone="ground" aria-labelledby="work-title" style="padding-bottom:0">
+      <div class="wrap">
+        <div class="section-head grid">
+          <h2 id="work-title" data-split>Selected work</h2>
+          <p data-reveal>Three projects. Each one has a live app and public source, and says plainly what it does and does not do.</p>
+        </div>
+      </div>
+      <div class="projects">
+        <article class="project" id="bindbench" data-tone="ground">
+          <div class="wrap">
+            <div class="project-inner">
+              <div class="project-copy">
+                <h3>BindBench</h3>
+                <p class="tagline">From compounds to candidates.</p>
+                <dl class="readme">
+                  <div><dt>Problem</dt><dd>Small biotech labs need a usable way to explore structure-based screening without assembling their own ML infrastructure.</dd></div>
+                  <div><dt>Build</dt><dd>A typed Next.js workflow connects protein targets and compound libraries to Boltz-2 prediction jobs and returns a ranked table of affinity, confidence and job status. Drizzle manages the PostgreSQL schema, with pgvector for vector data.</dd></div>
+                  <div><dt>Scope</dt><dd>A mock mode makes the workflow explorable without API costs. Predictions support prioritization; they do not replace experimental validation.</dd></div>
+                </dl>
+                <ul class="stack" aria-label="BindBench technologies"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li><li>Boltz-2</li></ul>
+                <p class="project-links">
+                  <a class="btn" href="https://bindbench.vercel.app" target="_blank" rel="noopener noreferrer">Open live app <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+                  <a class="link" href="https://github.com/Vrajesh-works/BindBench" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                </p>
+              </div>
+              <a class="frame" href="https://bindbench.vercel.app" target="_blank" rel="noopener noreferrer" aria-label="Open the BindBench live app">
+                <span class="frame-bar"><span>bindbench.vercel.app</span><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span></span>
+                <img src="/img/bindbench.jpg" width="1280" height="720" alt="BindBench showing a ranked table of compound predictions and their confidence scores" loading="lazy" decoding="async">
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" id="equity-terminal" data-tone="ground">
+          <div class="wrap">
+            <div class="project-inner">
+              <div class="project-copy">
+                <h3>Equity Terminal</h3>
+                <p class="tagline">Market noise, organized.</p>
+                <dl class="readme">
+                  <div><dt>Problem</dt><dd>Valuation, financial health and momentum are more useful when you can inspect them together instead of jumping between disconnected views.</dd></div>
+                  <div><dt>Build</dt><dd>A Python data pipeline feeds a static JavaScript interface deployed on GitHub Pages. It scores a universe of 24 equities and provides a market monitor, screening filters, sortable tables and security-level model breakdowns.</dd></div>
+                  <div><dt>Scope</dt><dd>An educational research tool. The screenshot is a snapshot, not a live market feed.</dd></div>
+                </dl>
+                <ul class="stack" aria-label="Equity Terminal technologies"><li>Python</li><li>JavaScript</li><li>yfinance</li></ul>
+                <p class="project-links">
+                  <a class="btn" href="https://vrajesh-works.github.io/Stock-Screener/" target="_blank" rel="noopener noreferrer">Open live app <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+                  <a class="link" href="https://github.com/Vrajesh-works/Stock-Screener" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                </p>
+              </div>
+              <a class="frame" href="https://vrajesh-works.github.io/Stock-Screener/" target="_blank" rel="noopener noreferrer" aria-label="Open the Equity Terminal live app">
+                <span class="frame-bar"><span>vrajesh-works.github.io/Stock-Screener</span><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span></span>
+                <img src="/img/equity-terminal.jpg" width="1280" height="720" alt="Equity Terminal with a market monitor, stock screening filters and a sortable securities table" loading="lazy" decoding="async">
+              </a>
+            </div>
+          </div>
+        </article>
+
+        <article class="project" id="sor-lab" data-tone="ground">
+          <div class="wrap">
+            <div class="project-inner">
+              <div class="project-copy">
+                <h3>SOR Lab</h3>
+                <p class="tagline">One order. Many possible paths.</p>
+                <dl class="readme">
+                  <div><dt>Problem</dt><dd>Splitting an order across trading venues involves competing costs and execution risks. A useful lab makes those tradeoffs visible.</dd></div>
+                  <div><dt>Build</dt><dd>A Python and NumPy optimizer applies the Cont-Kukanov cost model and compares its allocation against TWAP, VWAP and Best-Ask baselines. Kafka supports the market data streaming pipeline.</dd></div>
+                  <div><dt>Scope</dt><dd>An interactive Streamlit lab: adjust venue books and risk parameters, run the allocation, and inspect the comparison against the baselines.</dd></div>
+                </dl>
+                <ul class="stack" aria-label="SOR Lab technologies"><li>Python</li><li>NumPy</li><li>Kafka</li><li>Streamlit</li></ul>
+                <p class="project-links">
+                  <a class="btn" href="https://quant-dev.streamlit.app/" target="_blank" rel="noopener noreferrer">Open live app <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+                  <a class="link" href="https://github.com/Vrajesh-works/Quant-dev" target="_blank" rel="noopener noreferrer">Source on GitHub</a>
+                </p>
+              </div>
+              <a class="frame" href="https://quant-dev.streamlit.app/" target="_blank" rel="noopener noreferrer" aria-label="Open the SOR Lab live app">
+                <span class="frame-bar"><span>quant-dev.streamlit.app</span><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span></span>
+                <img src="/img/sor-lab.jpg" width="1280" height="720" alt="SOR Lab’s interactive order-routing dashboard" loading="lazy" decoding="async">
+              </a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section class="section" id="all-projects" data-tone="ground" aria-labelledby="index-title">
+      <div class="wrap">
+        <div class="section-head grid">
+          <h2 id="index-title" data-split>Everything I’ve built</h2>
+          <p data-reveal>The full list, including two projects that are source-only.</p>
+        </div>
+        <ul class="index" data-stagger>
+          <li class="index-row" data-preview="/img/bindbench.jpg">
+            <h3>BindBench</h3>
+            <p>Screening workbench that ranks compounds against protein targets.</p>
+            <p class="index-stack">Next.js · TypeScript · PostgreSQL · Boltz-2</p>
+            <span class="index-links"><a class="live-tag live-link" href="https://bindbench.vercel.app" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live<span class="sr"> BindBench</span></a><a class="link" href="https://github.com/Vrajesh-works/BindBench" target="_blank" rel="noopener noreferrer">Source<span class="sr"> for BindBench</span></a></span>
+          </li>
+          <li class="index-row" data-preview="/img/equity-terminal.jpg">
+            <h3>Equity Terminal</h3>
+            <p>Stock screener combining valuation, financial health and momentum.</p>
+            <p class="index-stack">Python · JavaScript · yfinance</p>
+            <span class="index-links"><a class="live-tag live-link" href="https://vrajesh-works.github.io/Stock-Screener/" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live<span class="sr"> Equity Terminal</span></a><a class="link" href="https://github.com/Vrajesh-works/Stock-Screener" target="_blank" rel="noopener noreferrer">Source<span class="sr"> for Equity Terminal</span></a></span>
+          </li>
+          <li class="index-row" data-preview="/img/sor-lab.jpg">
+            <h3>SOR Lab</h3>
+            <p>Interactive lab for how a smart router allocates an order across venues.</p>
+            <p class="index-stack">Python · NumPy · Kafka · Streamlit</p>
+            <span class="index-links"><a class="live-tag live-link" href="https://quant-dev.streamlit.app/" target="_blank" rel="noopener noreferrer"><span class="live-dot" aria-hidden="true"></span>Live<span class="sr"> SOR Lab</span></a><a class="link" href="https://github.com/Vrajesh-works/Quant-dev" target="_blank" rel="noopener noreferrer">Source<span class="sr"> for SOR Lab</span></a></span>
+          </li>
+          <li class="index-row">
+            <h3>Market Data Service</h3>
+            <p>Provider-based market data API with PostgreSQL persistence and optional Kafka streaming.</p>
+            <p class="index-stack">FastAPI · PostgreSQL · Kafka</p>
+            <span class="index-links"><a class="link" href="https://github.com/Vrajesh-works/Market-Data-Service" target="_blank" rel="noopener noreferrer">Source<span class="sr"> for Market Data Service</span></a></span>
+          </li>
+          <li class="index-row">
+            <h3>AI Study Assistant</h3>
+            <p>Questions, summaries and quizzes from your notes, with answers linked back to their sources.</p>
+            <p class="index-stack">LangChain · ChromaDB · FastAPI</p>
+            <span class="index-links"><a class="link" href="https://github.com/Vrajesh-works/ai-study-assistant" target="_blank" rel="noopener noreferrer">Source<span class="sr"> for AI Study Assistant</span></a></span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="section" id="experience" data-tone="ground" aria-labelledby="experience-title" style="padding-top:0">
+      <div class="wrap">
+        <div class="section-head grid">
+          <h2 id="experience-title" data-split>Where I’ve worked</h2>
+          <p data-reveal>Software engineering roles in the USA and India.</p>
+        </div>
+        <ol class="experience" data-stagger>
+          <li class="role"><div><h3>Software Engineer Intern</h3><p class="org">Wave Life Sciences</p></div><span class="where">USA</span><p class="when"><time datetime="2026-01">Jan 2026</time> - <time datetime="2026-09">Sep 2026</time></p></li>
+          <li class="role"><div><h3>Software Development Engineer</h3><p class="org">Duma Info Services</p></div><span class="where">India</span><p class="when"><time datetime="2023-08">Aug 2023</time> - <time datetime="2024-08">Aug 2024</time></p></li>
+          <li class="role"><div><h3>Software Development Engineer</h3><p class="org">Kurm Infotech</p></div><span class="where">India</span><p class="when"><time datetime="2022-05">May 2022</time> - <time datetime="2022-11">Nov 2022</time></p></li>
+        </ol>
+      </div>
+    </section>
+
+    <section class="section contact on-dark" id="contact" data-tone="forest" aria-labelledby="contact-title">
+      <div class="wrap">
+        <h2 id="contact-title" data-split>Have a role or a hard problem? Let’s talk.</h2>
+        <a class="contact-mail" href="mailto:nasit.v@northeastern.edu" data-reveal>nasit.v@northeastern.edu</a>
+        <div class="contact-actions" data-reveal>
+          <button class="btn btn--lime copy" type="button" data-copy="nasit.v@northeastern.edu" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span>Copy email</span></button>
+          <a class="btn btn--outline-light" href="https://www.linkedin.com/in/vrajesh-nasit/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+          <a class="btn btn--outline-light" href="https://github.com/Vrajesh-works" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+        </div>
+        <p class="sr" role="status" aria-live="polite" data-copy-status></p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer on-dark">
+    <div class="wrap">
+      <p>&copy; <span data-year>2026</span> Vrajesh Nasit</p>
+      <p class="footer-links"><a href="/about.html">About</a><a href="https://github.com/Vrajesh-works/Vrajesh-works.github.io" target="_blank" rel="noopener noreferrer">Source of this site</a></p>
+    </div>
+  </footer>
+
+  <div class="preview" aria-hidden="true"><img src="/img/bindbench.jpg" alt="" width="1280" height="720"></div>
+</body>
+</html>

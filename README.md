@@ -1,41 +1,58 @@
-# Vrajesh Nasit — Portfolio
+# Vrajesh Nasit - Portfolio
 
-A personal software engineering portfolio with a continuous monsoon landscape, a stationary peacock, and restrained motion inspired by Krishna's stories. The first scene contains the portfolio introduction; normal scrolling leads directly to the projects without an intro overlay.
+Personal site of a software engineer with design in mind. Live at https://vrajesh-works.github.io/.
 
-Built with plain HTML, CSS, and JavaScript, with GSAP/ScrollTrigger hosted locally. No build step or package installation is required to serve the site. GitHub Pages serves the repository root.
+## Stack
 
-## Preview
+- [Vite](https://vite.dev/) + TypeScript, static multi-page output (`index.html`, `about.html`, `404.html`)
+- [GSAP](https://gsap.com/) with ScrollTrigger for motion, [Lenis](https://lenis.darkroom.engineering/) as the only smooth-scroll engine
+- Self-hosted variable fonts via Fontsource: Funnel Display, Hanken Grotesk, JetBrains Mono
+- Icons from [Solar](https://icon-sets.iconify.design/solar/) (Iconify), inlined as an SVG sprite
+
+## Develop
 
 ```sh
-python -m http.server 8000 --bind 127.0.0.1
+npm ci
+npm run dev        # local dev server
+npm run build      # typecheck + production build into dist/
+npm run preview    # serve dist/ locally
 ```
 
-Open http://127.0.0.1:8000.
+Requires Node 20 or newer.
 
-## Files
+## Structure
 
-- `index.html`: semantic page content, project detail templates, and accessible contact illustration.
-- `about.html`: separate About page with background, education, toolkit, and the design story.
-- `assets/css/style.css`: design tokens, responsive layouts, animation, and accessibility preferences.
-- `assets/css/world.css`: immersive scenery, alternating project layouts, and responsive scene styling.
-- `assets/js/world-scroll.js`: reversible GSAP/ScrollTrigger scenes, responsive pinning, deep-link alignment, and motion cleanup.
-- `assets/css/cinematic.css`: cinematic enhancements layered over the existing design.
-- `assets/vendor/gsap/`: locally hosted GSAP 3.15.0 and ScrollTrigger; no CDN or build step is required.
-- `assets/js/main.js`: pointer-responsive feather, scroll reveals, mobile navigation, project dialogs, and motion controls.
-- `assets/img/`: optimized hero artwork and real screenshots from the featured projects.
-- `DESIGN.md`: design choices, artwork provenance, and verification notes.
-- `404.html`: matching not-found page.
+```
+index.html, about.html, 404.html   Pages (Vite entries)
+src/styles/main.css                Design tokens and all styles
+src/scripts/main.ts                Motion, header tone, copy email, index preview
+src/scripts/split.ts               Accessible word splitting for heading reveals
+src/data/agents-feed.ts            Contract for the planned agents feed (types only)
+public/                            Images, robots.txt, sitemap.xml (copied as-is)
+docs/AGENTS-FEED.md                Notes on the planned agents showcase
+PRODUCT.md                         Product truth: audience, evidence, constraints
+DESIGN.md                          Design system record
+```
 
-## Content updates
+## Accessibility and motion
 
-Project summaries and their detail templates live in `index.html`. Update both when a project changes. Screenshot captures are snapshots, not live market or prediction feeds. The Market Data Service and AI Study Assistant link to their source repositories.
-
-The portfolio content remains readable without JavaScript. Interactive project details and the makhan pot are progressively enabled. Normal browser scrolling and native dialog focus behavior are preserved.
-
-## Motion and accessibility
-
-The footer motion button saves the visitor's preference locally. The operating system's reduced-motion setting takes priority. GSAP contexts revert all animated styles and remove pin spacers when motion is disabled. At 1000px wide and 800px tall or larger, project scenes pin while their masks, perspective, image scale, and text scrub with native scrolling. Smaller screens use unpinned, shorter scrub sequences. About retains its separate route, portrait, skills, and description-free experience entries. The larger-screen experience timeline also pins. Keyboard users can skip navigation, open project dialogs, dismiss them with Escape, and open the matki with Enter or Space. Native wheel/touch behavior and browser history are preserved; Lenis is deliberately unnecessary.
+- All content is in the HTML and readable without JavaScript.
+- `prefers-reduced-motion: reduce` skips Lenis and every timeline and renders final states.
+- Split headings keep their full text as the accessible name; the word spans are hidden from assistive technology.
+- Skip link, visible focus ring, and keyboard-reachable controls throughout.
 
 ## Deploy
 
-Push the reviewed changes to `main`; the existing GitHub Pages configuration publishes the repository root. A local preview does not publish the changes.
+Pushes to `main` run `.github/workflows/deploy.yml`, which builds and publishes `dist/` to GitHub Pages. Pull requests run `.github/workflows/ci.yml` (typecheck + build). In the repository settings, **Pages > Build and deployment > Source** must be set to **GitHub Actions**.
+
+## Image provenance
+
+All rasters in `public/img/` are the owner's own material, carried over from the previous site:
+
+- `bindbench.jpg`, `equity-terminal.jpg`, `sor-lab.jpg`: screenshots of the owner's own deployed projects. They are snapshots, not live data.
+- `vrajesh-portrait.webp`: photograph of the owner, supplied by the owner.
+- `favicon.svg`: authored mark for this site.
+
+## Planned
+
+An agents showcase that shows which AI agents are working on which project right now. Nothing is shipped until a real feed exists. See [docs/AGENTS-FEED.md](docs/AGENTS-FEED.md).
