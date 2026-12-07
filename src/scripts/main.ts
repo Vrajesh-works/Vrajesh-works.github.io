@@ -1,13 +1,18 @@
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import Lenis from "lenis";
-import { splitWords } from "./split";
+import { splitWords, wrapWords } from "./split";
+import { initHalftone } from "./halftone";
+import { initStatement } from "./statement";
+import { initProcess } from "./process";
+import { initPlay } from "./play";
 
 gsap.registerPlugin(ScrollTrigger);
 
 const root = document.documentElement;
 const reduceQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
 const fineQuery = window.matchMedia("(hover: hover) and (pointer: fine)");
+const HEADER_OFFSET = 88;
 
 /* ---------- Always-on, motion-independent behaviour ---------- */
 
@@ -18,77 +23,67 @@ function initYear(): void {
 }
 
 function initCopy(): void {
-  const btn = document.querySelector<HTMLButtonElement>("[data-copy]");
   const status = document.querySelector<HTMLElement>("[data-copy-status]");
-  if (!btn || !navigator.clipboard) return;
-  btn.hidden = false;
-  const label = btn.querySelector<HTMLElement>("span");
-  btn.addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText(btn.dataset.copy ?? "");
-      if (label) label.textContent = "Copied";
-      if (status) status.textContent = "Email address copied to clipboard";
-    } catch {
-      if (label) label.textContent = "Copy failed";
-      if (status) status.textContent = "Could not copy. Use the email link instead.";
-    }
-    window.setTimeout(() => {
-      if (label) label.textContent = "Copy email";
-    }, 2200);
+  if (!navigator.clipboard) return;
+  document.querySelectorAll<HTMLButtonElement>("[data-copy]").forEach((btn) => {
+    btn.hidden = false;
+    const label = btn.querySelector<HTMLElement>("[data-copy-label]");
+    let timer = 0;
+    btn.addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText(btn.dataset.copy ?? "");
+        if (label) label.textContent = "Copied";
+        if (status) status.textContent = "Email address copied to clipboard";
+      } catch {
+        if (label) label.textContent = "Failed";
+        if (status) status.textContent = "Could not copy. Use the email link instead.";
+      }
+      window.clearTimeout(timer);
+      timer = window.setTimeout(() => {
+        if (label) label.textContent = "Copy";
+      }, 2200);
+    });
   });
 }
 
-/** Header colour follows the section under it. */
-function initHeaderTone(): () => void {
+/** The header steps out of the way while reading down and returns on the way up. */
+function initHeaderHide(): () => void {
   const header = document.querySelector<HTMLElement>(".site-header");
-  const sections = document.querySelectorAll<HTMLElement>("[data-tone]:not(.site-header)");
-  if (!header || sections.length === 0) return () => {};
-  const io = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          header.dataset.tone = (entry.target as HTMLElement).dataset.tone ?? "ground";
-        }
-      }
-    },
-    { rootMargin: "0px 0px -85% 0px" },
-  );
-  sections.forEach((s) => io.observe(s));
+  if (!header) return () => {};
+  let lastY = window.scrollY;
+  let frame = 0;
+  const update = () => {
+    frame = 0;
+    const y = window.scrollY;
+    if (Math.abs(y - lastY) < 6) return;
+    header.classList.toggle("is-hidden", y > lastY && y > 160);
+    lastY = y;
+  };
+  const onScroll = () => {
+    if (!frame) frame = requestAnimationFrame(update);
+  };
+  window.addEventListener("scroll", onScroll, { passive: true });
+  return () => {
+    window.removeEventListener("scroll", onScroll);
+    if (frame) cancelAnimationFrame(frame);
+  };
+}
+
+/** Pause the hero's drifting code tokens while the hero is offscreen. */
+function initHeroVisibility(): () => void {
+  const hero = document.querySelector<HTMLElement>("[data-hero-section]");
+  if (!hero) return () => {};
+  const io = new IntersectionObserver(([entry]) => {
+    hero.classList.toggle("is-offscreen", !(entry?.isIntersecting ?? true));
+  });
+  io.observe(hero);
   return () => io.disconnect();
 }
 
-/** Floating screenshot that follows the cursor over index rows. */
-function initPreview(): () => void {
-  const rows = document.querySelectorAll<HTMLElement>("[data-preview]");
-  const box = document.querySelector<HTMLElement>(".preview");
-  const img = box?.querySelector("img");
-  if (!box || !img || rows.length === 0 || !fineQuery.matches) return () => {};
-
-  const moveX = gsap.quickTo(box, "x", { duration: 0.45, ease: "power3.out" });
-  const moveY = gsap.quickTo(box, "y", { duration: 0.45, ease: "power3.out" });
-  const disposers: Array<() => void> = [];
-
-  rows.forEach((row) => {
-    const src = row.dataset.preview ?? "";
-    const enter = () => {
-      img.src = src;
-      gsap.to(box, { opacity: 1, duration: 0.2, overwrite: "auto" });
-    };
-    const leave = () => gsap.to(box, { opacity: 0, duration: 0.2, overwrite: "auto" });
-    const move = (e: MouseEvent) => {
-      moveX(Math.min(e.clientX + 24, window.innerWidth - 344));
-      moveY(Math.min(e.clientY + 24, window.innerHeight - 200));
-    };
-    row.addEventListener("mouseenter", enter);
-    row.addEventListener("mouseleave", leave);
-    row.addEventListener("mousemove", move);
-    disposers.push(() => {
-      row.removeEventListener("mouseenter", enter);
-      row.removeEventListener("mouseleave", leave);
-      row.removeEventListener("mousemove", move);
-    });
-  });
-  return () => disposers.forEach((d) => d());
+function initPortrait(motion: boolean): () => void {
+  const stage = document.querySelector<HTMLElement>("[data-portrait]");
+  if (!stage) return () => {};
+  return initHalftone(stage, { motion, fine: fineQuery.matches });
 }
 
 /* ---------- Motion (skipped entirely under reduced motion) ---------- */
@@ -100,7 +95,7 @@ function initMotion(): () => void {
   gsap.ticker.add(tick);
   gsap.ticker.lagSmoothing(0);
 
-  // In-page anchors go through Lenis so smooth scroll and pinned panels agree.
+  // In-page anchors go through Lenis so smooth scroll and the pinned stage agree.
   const onAnchor = (e: Event) => {
     const a = (e.target as HTMLElement).closest<HTMLAnchorElement>('a[href^="#"]');
     if (!a) return;
@@ -108,32 +103,32 @@ function initMotion(): () => void {
     const target = id && id.length > 1 ? document.querySelector<HTMLElement>(id) : null;
     if (!target) return;
     e.preventDefault();
-    lenis.scrollTo(target, { offset: -(parseFloat(getComputedStyle(root).getPropertyValue("--hdr")) || 64), duration: 1.1 });
+    lenis.scrollTo(target, { offset: target.id === "process" ? 0 : -HEADER_OFFSET, duration: 1.1 });
     history.pushState(null, "", id);
   };
   document.addEventListener("click", onAnchor);
 
   const ctx = gsap.context(() => {
-    // Hero: composed intro. Nav and CTAs are readable immediately after.
+    // Hero: the two headline lines rise word by word, then the supporting
+    // copy, then the portrait's annotations. Nav and CTAs are usable at once.
+    const lines = gsap.utils.toArray<HTMLElement>("[data-hero-line]");
     const heroTitle = document.querySelector<HTMLElement>("[data-hero-title]");
-    const heroItems = gsap.utils.toArray<HTMLElement>("[data-hero]:not([data-hero-title])");
-    if (heroTitle) {
-      const words = splitWords(heroTitle);
-      gsap.set(words, { yPercent: 115 });
-      gsap.set(heroItems, { y: 20 });
-      root.classList.add("ready");
-      gsap
-        .timeline({ defaults: { ease: "expo.out" } })
-        .to(words, { yPercent: 0, duration: 1.1, stagger: 0.07 }, 0.05)
-        .to(heroItems, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1 }, 0.45);
-    } else {
-      root.classList.add("ready");
-    }
+    const words = lines.length ? lines.flatMap((line) => wrapWords(line)) : heroTitle ? splitWords(heroTitle) : [];
+    const heroItems = gsap.utils.toArray<HTMLElement>("[data-hero]");
+    const decos = gsap.utils.toArray<HTMLElement>("[data-hero-deco]");
+    gsap.set(words, { yPercent: 115 });
+    gsap.set(heroItems, { y: 20, opacity: 0 });
+    gsap.set(decos, { scale: 0.9, opacity: 0 });
+    root.classList.add("ready");
+    gsap
+      .timeline({ defaults: { ease: "expo.out" } })
+      .to(words, { yPercent: 0, duration: 1.1, stagger: 0.06 }, 0.05)
+      .to(heroItems, { y: 0, opacity: 1, duration: 0.9, stagger: 0.1 }, 0.45)
+      .to(decos, { scale: 1, opacity: 1, duration: 0.8, stagger: 0.12, ease: "back.out(1.7)" }, 1.1);
 
     // Section headings: word by word, once.
     gsap.utils.toArray<HTMLElement>("[data-split]").forEach((el) => {
-      const words = splitWords(el);
-      gsap.from(words, {
+      gsap.from(splitWords(el), {
         yPercent: 115,
         duration: 0.9,
         ease: "expo.out",
@@ -142,7 +137,7 @@ function initMotion(): () => void {
       });
     });
 
-    // Supporting copy and rows fade up as they arrive.
+    // Supporting copy and cards fade up as they arrive.
     gsap.utils.toArray<HTMLElement>("[data-reveal]").forEach((el) => {
       gsap.from(el, {
         y: 22,
@@ -163,28 +158,19 @@ function initMotion(): () => void {
       });
     });
 
-    // Signature: project panels stack, and the one beneath recedes.
-    const mm = gsap.matchMedia();
-    mm.add("(min-width: 1000px) and (min-height: 760px)", () => {
-      const panels = gsap.utils.toArray<HTMLElement>(".project");
-      panels.forEach((panel, i) => {
-        const next = panels[i + 1];
-        const inner = panel.querySelector<HTMLElement>(".project-inner");
-        if (!next || !inner) return;
-        gsap.to(inner, {
-          scale: 0.965,
-          opacity: 0.35,
-          ease: "none",
-          scrollTrigger: {
-            trigger: next,
-            start: "top bottom",
-            end: "top top+=64",
-            scrub: true,
-          },
-        });
-      });
-    });
+    const statement = document.querySelector<HTMLElement>("[data-scrub]");
+    if (statement) initStatement(statement);
   });
+
+  // The pinned stage needs room to breathe; short viewports keep the static list.
+  const mm = gsap.matchMedia();
+  const processSection = document.querySelector<HTMLElement>("[data-process]");
+  if (processSection) {
+    mm.add("(min-height: 640px)", () => initProcess(processSection, lenis));
+  }
+
+  const playBox = document.querySelector<HTMLElement>("[data-play]");
+  const disposePlay = playBox ? initPlay(playBox, fineQuery.matches) : () => {};
 
   const refresh = () => ScrollTrigger.refresh();
   window.addEventListener("load", refresh);
@@ -193,6 +179,8 @@ function initMotion(): () => void {
   return () => {
     window.removeEventListener("load", refresh);
     document.removeEventListener("click", onAnchor);
+    disposePlay();
+    mm.revert();
     ctx.revert();
     gsap.ticker.remove(tick);
     lenis.destroy();
@@ -200,8 +188,8 @@ function initMotion(): () => void {
 }
 
 /**
- * Shipped shelf: mouse drag to scroll, with a short momentum glide.
- * Touch and keyboard (the shelf is a focusable region) use native scrolling.
+ * Shipped shelf (About page): mouse drag to scroll, with a short momentum
+ * glide. Touch and keyboard (the shelf is a focusable region) scroll natively.
  */
 function initShelf(): () => void {
   const shelf = document.querySelector<HTMLElement>("[data-shelf]");
@@ -287,16 +275,18 @@ function initShelf(): () => void {
 
 initYear();
 initCopy();
-const disposeTone = initHeaderTone();
-const disposePreview = initPreview();
+const motion = !reduceQuery.matches;
+const disposeHero = initHeroVisibility();
+const disposeHeader = initHeaderHide();
 const disposeShelf = initShelf();
+const disposePortrait = initPortrait(motion);
 let disposeMotion: () => void = () => {};
 
-if (reduceQuery.matches) {
+if (motion) {
+  disposeMotion = initMotion();
+} else {
   // Final states render immediately: no smooth scroll, no scrubbed timelines.
   root.classList.add("ready");
-} else {
-  disposeMotion = initMotion();
 }
 
 // Switching the OS preference mid-session re-evaluates everything cleanly.
@@ -304,7 +294,8 @@ reduceQuery.addEventListener("change", () => window.location.reload());
 
 window.addEventListener("pagehide", () => {
   disposeMotion();
-  disposePreview();
+  disposePortrait();
   disposeShelf();
-  disposeTone();
+  disposeHero();
+  disposeHeader();
 });

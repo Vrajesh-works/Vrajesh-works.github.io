@@ -4,158 +4,536 @@
   "title": "Design System: Vrajesh Nasit",
   "extensions": {
     "colorMeta": {
-      "signal-lime": { "role": "primary", "displayName": "Signal Lime", "canonical": "#c8f23a", "tonalRamp": ["#2a3608", "#435610", "#5e7816", "#7b9c1e", "#9cc426", "#c8f23a", "#dcf785", "#f1fcd2"] },
-      "forest": { "role": "secondary", "displayName": "Deep Forest", "canonical": "#0e2a1f", "tonalRamp": ["#061510", "#0e2a1f", "#1a4434", "#29604b", "#3d7f65", "#5fa185", "#9cc8b4", "#d8ece2"] },
-      "ink": { "role": "neutral", "displayName": "Ink", "canonical": "#0b1410", "tonalRamp": ["#050a08", "#0b1410", "#1d2a24", "#34433b", "#526157", "#76857b", "#a9b5ad", "#dde4df"] },
-      "ground": { "role": "neutral", "displayName": "Cool Paper", "canonical": "#f4f6ef", "tonalRamp": ["#2e322a", "#4c5246", "#6c7464", "#8f9886", "#b5bdab", "#d6dccd", "#e9eee1", "#f4f6ef"] },
-      "muted": { "role": "neutral", "displayName": "Field Grey-Green", "canonical": "#46524b", "tonalRamp": ["#1c221f", "#2f3832", "#46524b", "#5e6b63", "#7a877f", "#9ca69f", "#c3cac5", "#e6eae7"] },
-      "rule": { "role": "neutral", "displayName": "Hairline", "canonical": "rgb(11 20 16 / 0.18)", "tonalRamp": ["rgb(11 20 16 / 0.9)", "rgb(11 20 16 / 0.7)", "rgb(11 20 16 / 0.5)", "rgb(11 20 16 / 0.35)", "rgb(11 20 16 / 0.25)", "rgb(11 20 16 / 0.18)", "rgb(11 20 16 / 0.1)", "rgb(11 20 16 / 0.05)"] },
-      "white": { "role": "neutral", "displayName": "White", "canonical": "#ffffff", "tonalRamp": ["#262626", "#404040", "#5e5e5e", "#808080", "#a3a3a3", "#c7c7c7", "#e8e8e8", "#ffffff"] }
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5e5e5e",
+          "#808080",
+          "#a3a3a3",
+          "#c7c7c7",
+          "#e8e8e8",
+          "#ffffff"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#0b1410",
+        "tonalRamp": [
+          "#050a08",
+          "#0b1410",
+          "#1d2a24",
+          "#34433b",
+          "#526157",
+          "#76857b",
+          "#a9b5ad",
+          "#dde4df"
+        ]
+      },
+      "soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "canonical": "#4f5852",
+        "tonalRamp": [
+          "#1a1e1b",
+          "#2c322e",
+          "#3e4540",
+          "#4f5852",
+          "#6c746e",
+          "#8e9590",
+          "#b7bcb8",
+          "#e2e5e3"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Mute Ink",
+        "canonical": "#656e68",
+        "tonalRamp": [
+          "#1e2220",
+          "#323835",
+          "#4a514d",
+          "#656e68",
+          "#808883",
+          "#9ea4a0",
+          "#c2c7c3",
+          "#e6e9e7"
+        ]
+      },
+      "faint": {
+        "role": "neutral",
+        "displayName": "Faint",
+        "canonical": "#cfd5cf",
+        "tonalRamp": [
+          "#2b302b",
+          "#474d47",
+          "#666d66",
+          "#878e87",
+          "#a9afa9",
+          "#cfd5cf",
+          "#e3e7e3",
+          "#f4f6f4"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "rgb(11 20 16 / 0.12)",
+        "tonalRamp": [
+          "rgb(11 20 16 / 0.9)",
+          "rgb(11 20 16 / 0.7)",
+          "rgb(11 20 16 / 0.5)",
+          "rgb(11 20 16 / 0.35)",
+          "rgb(11 20 16 / 0.22)",
+          "rgb(11 20 16 / 0.12)",
+          "rgb(11 20 16 / 0.07)",
+          "rgb(11 20 16 / 0.03)"
+        ]
+      },
+      "panel": {
+        "role": "neutral",
+        "displayName": "Panel",
+        "canonical": "#f5f6f2",
+        "tonalRamp": [
+          "#2d2f28",
+          "#4a4d43",
+          "#6b6e62",
+          "#8e9185",
+          "#b3b6aa",
+          "#d8dad2",
+          "#ebece6",
+          "#f5f6f2"
+        ]
+      },
+      "stage": {
+        "role": "neutral",
+        "displayName": "Pale Lime Stage",
+        "canonical": "#f1f5e3",
+        "tonalRamp": [
+          "#2c3318",
+          "#48532a",
+          "#677540",
+          "#889858",
+          "#aabb78",
+          "#cdd9a8",
+          "#e3eacb",
+          "#f1f5e3"
+        ]
+      },
+      "lime": {
+        "role": "primary",
+        "displayName": "Signal Lime",
+        "canonical": "#c8f23a",
+        "tonalRamp": [
+          "#2a3608",
+          "#435610",
+          "#5e7816",
+          "#7b9c1e",
+          "#9cc426",
+          "#c8f23a",
+          "#dcf785",
+          "#f1fcd2"
+        ]
+      },
+      "violet": {
+        "role": "secondary",
+        "displayName": "Pill Violet",
+        "canonical": "#7c5cff",
+        "tonalRamp": [
+          "#1d1150",
+          "#2f1d85",
+          "#4529bf",
+          "#5a3ee0",
+          "#7c5cff",
+          "#a28cff",
+          "#c8bcff",
+          "#ece8ff"
+        ]
+      },
+      "violet-ink": {
+        "role": "secondary",
+        "displayName": "Ink Violet",
+        "canonical": "#5a3ee0",
+        "tonalRamp": [
+          "#1d1150",
+          "#2f1d85",
+          "#4529bf",
+          "#5a3ee0",
+          "#7c5cff",
+          "#a28cff",
+          "#c8bcff",
+          "#ece8ff"
+        ]
+      },
+      "orange": {
+        "role": "tertiary",
+        "displayName": "Ember Orange",
+        "canonical": "#ff7a1a",
+        "tonalRamp": [
+          "#3d1802",
+          "#6b2c05",
+          "#a3450a",
+          "#d95f10",
+          "#ff7a1a",
+          "#ffa262",
+          "#ffc9a1",
+          "#ffeee0"
+        ]
+      },
+      "ok": {
+        "role": "neutral",
+        "displayName": "Done Green",
+        "canonical": "#2e6f1c",
+        "tonalRamp": [
+          "#0d2008",
+          "#16350d",
+          "#1f4a12",
+          "#2e6f1c",
+          "#4c8f38",
+          "#78b064",
+          "#a9d199",
+          "#dcefd4"
+        ]
+      },
+      "code-ink": {
+        "role": "neutral",
+        "displayName": "Code Ink",
+        "canonical": "#e6ebe7",
+        "tonalRamp": [
+          "#2b302c",
+          "#454c47",
+          "#626a64",
+          "#838b85",
+          "#a6aea8",
+          "#c8cfca",
+          "#e6ebe7",
+          "#f6f8f6"
+        ]
+      },
+      "code-mute": {
+        "role": "neutral",
+        "displayName": "Code Mute",
+        "canonical": "#8d9a92",
+        "tonalRamp": [
+          "#232825",
+          "#38403b",
+          "#505a54",
+          "#6c7770",
+          "#8d9a92",
+          "#aab4ae",
+          "#c8d0cb",
+          "#e7ebe9"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5e5e5e",
+          "#808080",
+          "#a3a3a3",
+          "#c7c7c7",
+          "#e8e8e8",
+          "#ffffff"
+        ]
+      }
     },
     "typographyMeta": {
-      "display": { "displayName": "Display", "purpose": "Hero statement; About h1, contact heading and 404 heading share the register." },
-      "headline": { "displayName": "Headline", "purpose": "Section heads across 7 of 12 columns; project names, band and facts heads step down from it." },
-      "title": { "displayName": "Title", "purpose": "Project index names and role titles; toolkit terms and step titles at 1.25rem." },
-      "tagline": { "displayName": "Tagline", "purpose": "Muted one-line project subtitle and shelf caption lead." },
-      "lede": { "displayName": "Lede", "purpose": "Hero supporting sentence and About lede." },
-      "body": { "displayName": "Body", "purpose": "Running copy with tabular numerals, 54 to 62ch measure." },
-      "button": { "displayName": "Button", "purpose": "All button labels." },
-      "label": { "displayName": "Label", "purpose": "README terms (Problem, Build, Scope) and About meta labels; sentence case, never above a heading." },
-      "mono": { "displayName": "Mono", "purpose": "Stack chips, index stacks, dates, toolkit lists and frame-bar URLs only." }
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page h1 on Home, About and 404; always two-tone."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Two-tone section heads; contact heading steps up to clamp(2.5rem, 6.5vw, 5.25rem)."
+      },
+      "statement": {
+        "displayName": "Statement",
+        "purpose": "Centered statement paragraphs carrying word pills."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Project card names."
+      },
+      "subtitle": {
+        "displayName": "Subtitle",
+        "purpose": "Tile names, About step names, toolkit group heads (1.125rem)."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "Supporting copy under headings in soft ink, 44 to 46ch."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running copy with tabular numerals."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Pills, nav links, stepper names; sentence case."
+      },
+      "mono": {
+        "displayName": "Mono",
+        "purpose": "Code tokens, tech tags, frame URLs, dates, numeric cells, tile tags."
+      },
+      "hand": {
+        "displayName": "Hand",
+        "purpose": "Kalam margin notes in ink violet: the hero aside and the toolkit drag hint only."
+      }
     },
-    "shadows": [],
+    "shadows": [
+      {
+        "name": "pill-drop",
+        "value": "0 2px 0 #0b1410",
+        "purpose": "Every pill, the active stepper pill and the Deployed toast. Hover 0 3px 0 with translateY(-1px); active 0 0 0 with translateY(2px)."
+      },
+      {
+        "name": "word-pill-drop",
+        "value": "0 3px 0 #0b1410",
+        "purpose": "Word pills inside statements, with a 2px ink outline."
+      },
+      {
+        "name": "photo-drop",
+        "value": "0 4px 0 #0b1410",
+        "purpose": "About portrait, with a 1.5px ink outline."
+      },
+      {
+        "name": "window-float",
+        "value": "0 30px 60px -30px rgb(11 20 16 / 0.35)",
+        "purpose": "Process demo window only."
+      }
+    ],
     "motion": [
-      { "name": "ease", "value": "cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "CSS ease for header retint (0.35s), nav underline (0.3s), button icon nudge (0.3s), index row fill (0.25s) and frame image scale (0.6s)." },
-      { "name": "smooth-scroll", "value": "Lenis { lerp: 0.1, smoothWheel: true } on the GSAP ticker", "purpose": "The only smooth-scroll engine; anchors scroll through it with a header offset over 1.1s. Not started under reduced motion." },
-      { "name": "hero-intro", "value": "words yPercent 115 -> 0, 1.1s, stagger 0.07, expo.out; then supporting items y 20 -> 0 with opacity, 0.9s, stagger 0.1", "purpose": "Composed first-viewport entrance on Home and About." },
-      { "name": "heading-split", "value": "words yPercent 115 -> 0, 0.9s, stagger 0.045, expo.out, once at top 88%", "purpose": "Word-by-word section heading reveal." },
-      { "name": "reveal", "value": "y 22, opacity 0 -> final, 0.8s, expo.out, once at top 90%", "purpose": "Supporting copy and action groups." },
-      { "name": "stagger", "value": "children y 18, opacity 0 -> final, 0.7s, stagger 0.07, expo.out, once", "purpose": "Index rows, roles, toolkit and steps." },
-      { "name": "panel-recede", "value": "scale 0.965, opacity 0.35, scrubbed while the next panel travels from bottom to header", "purpose": "Stacking sticky project panels at 1000px by 760px and up." },
-      { "name": "preview-follow", "value": "gsap.quickTo x/y 0.45s power3.out; opacity 0.2s", "purpose": "Cursor-following index preview on fine pointers." },
-      { "name": "shelf-glide", "value": "scrollLeft momentum from drag velocity x 320, 0.7s, expo.out", "purpose": "Mouse-drag release on the About shelf; skipped under reduced motion." },
-      { "name": "reduced-motion", "value": "no Lenis, no GSAP timelines, transitions 0.01ms, final states rendered", "purpose": "Accessibility baseline; switching the OS preference reloads the page." }
+      {
+        "name": "ease",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "CSS transitions: pill lift and press (0.2s), header hide (0.45s), frame image scale (0.7s)."
+      },
+      {
+        "name": "smooth-scroll",
+        "value": "Lenis { lerp: 0.1, smoothWheel: true } on the GSAP ticker; anchors via lenis.scrollTo over 1.1s with an 88px header offset",
+        "purpose": "The only smooth-scroll engine. Not started under reduced motion."
+      },
+      {
+        "name": "header-hide",
+        "value": "translateY(-180%) when scrolling down past 160px (6px threshold), back on scroll up; kept while focus is inside",
+        "purpose": "Header steps out of the way while reading."
+      },
+      {
+        "name": "hero-intro",
+        "value": "headline words yPercent 115 -> 0, 1.1s, stagger 0.06, expo.out; supporting items y 20, 0.9s, stagger 0.1; decorations scale 0.9 -> 1, back.out(1.7)",
+        "purpose": "First-viewport entrance; nav and CTAs are usable at once."
+      },
+      {
+        "name": "halftone-reveal",
+        "value": "dots grow bottom-up, 1.8s, delay 0.3s, power2.out; fine-pointer lens radius 110px, push 10px",
+        "purpose": "Portrait drawn live in ink dots from the real headshot."
+      },
+      {
+        "name": "token-drift",
+        "value": "translateY -6px <-> 6px, 7s / 9s / 11s alternate, paused offscreen",
+        "purpose": "Floating code tokens around the portrait, desktop only."
+      },
+      {
+        "name": "heading-split",
+        "value": "words yPercent 115 -> 0, 0.9s, stagger 0.045, expo.out, once at top 88%",
+        "purpose": "Word-by-word section heading reveal."
+      },
+      {
+        "name": "reveal",
+        "value": "y 22, opacity 0 -> final, 0.8s, expo.out, once at top 90%",
+        "purpose": "Ledes, cards, tiles and pill rows."
+      },
+      {
+        "name": "stagger",
+        "value": "children y 18, opacity 0, 0.7s, stagger 0.07, expo.out, once",
+        "purpose": "Roles and About steps."
+      },
+      {
+        "name": "statement-scrub",
+        "value": "each word and word pill opacity 0.14 -> 1, stagger 0.12, scrub 0.5 from top 72% to bottom 62%",
+        "purpose": "Statement brightens in reading order."
+      },
+      {
+        "name": "process-pin",
+        "value": "pin for 3 viewport heights, scrub 0.6; scene swaps power2.inOut 0.45s; toast back.out(1.6); only at min-height 640px",
+        "purpose": "Process stage assembles BindBench step by step."
+      },
+      {
+        "name": "toolkit-play",
+        "value": "pills scattered x +/-140, y +/-90, rotate +/-28deg, scrubbed home 0.8 from top 95% to top 40%; Draggable release elastic.out(1, 0.45) over 1.1s",
+        "purpose": "Toolkit arrival and drag-and-spring on fine pointers."
+      },
+      {
+        "name": "shelf-glide",
+        "value": "scrollLeft momentum from drag velocity x 320, 0.7s, expo.out",
+        "purpose": "About shelf mouse drag; skipped under reduced motion."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "no Lenis, no GSAP timelines, CSS animations off, transitions 0.01ms, final states rendered; OS preference change reloads",
+        "purpose": "Accessibility baseline."
+      }
     ],
     "breakpoints": [
-      { "name": "compact", "value": "560px" },
-      { "name": "role-stack", "value": "700px" },
-      { "name": "hero-auto", "value": "720px" },
-      { "name": "grid-collapse", "value": "999px" },
-      { "name": "pin-panels", "value": "min-width 1000px and min-height 760px" }
+      {
+        "name": "single-column-mobile",
+        "value": "520px"
+      },
+      {
+        "name": "mobile",
+        "value": "760px"
+      },
+      {
+        "name": "tablet",
+        "value": "1000px"
+      },
+      {
+        "name": "process-pin",
+        "value": "min-height 640px"
+      }
     ]
   },
   "components": [
     {
-      "name": "Primary Button",
+      "name": "Pill",
       "kind": "button",
-      "refersTo": "button-primary",
-      "description": "Ink block with lime text; the default action on lime and ground.",
-      "html": "<a class=\"ds-btn\" href=\"#\">Open live app <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" d=\"M6 18L18 6M18 15V6H9\"/></svg></a>",
-      "css": ".ds-btn { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border: 1px solid var(--ink, #0b1410); background: var(--ink, #0b1410); color: var(--lime, #c8f23a); font: 600 1rem/1 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; text-decoration: none; border-radius: 0; cursor: pointer; transition: background-color 0.2s, color 0.2s, border-color 0.2s; } .ds-btn .ds-icon { width: 1.15em; height: 1.15em; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:hover { background: var(--forest, #0e2a1f); border-color: var(--forest, #0e2a1f); } .ds-btn:hover .ds-icon { transform: translate(2px, -2px); } .ds-btn:active { transform: translateY(1px); } .ds-btn:focus-visible { outline: 3px solid var(--ink, #0b1410); outline-offset: 3px; }"
+      "refersTo": "pill",
+      "description": "The single control shape: white, 1.5px ink outline, 2px ink ledge.",
+      "html": "<a class=\"ds-pill\" href=\"#\">More about me</a>",
+      "css": ".ds-pill { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px; border: 1.5px solid var(--ink, #0b1410); border-radius: 999px; background: #fff; box-shadow: 0 2px 0 var(--ink, #0b1410); color: var(--ink, #0b1410); font: 600 0.875rem/1.2 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; text-decoration: none; white-space: nowrap; cursor: pointer; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-pill:hover { transform: translateY(-1px); box-shadow: 0 3px 0 var(--ink, #0b1410); } .ds-pill:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink, #0b1410); } .ds-pill:focus-visible { outline: 2.5px solid var(--violet, #7c5cff); outline-offset: 3px; }"
     },
     {
-      "name": "Ghost Button",
+      "name": "Ink Pill",
       "kind": "button",
-      "refersTo": "button-ghost",
-      "description": "Secondary action beside a primary button on lime and ground.",
-      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Email me <svg class=\"ds-icon\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" d=\"M6 18L18 6M18 15V6H9\"/></svg></a>",
-      "css": ".ds-btn-ghost { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border: 1px solid var(--ink, #0b1410); background: transparent; color: var(--ink, #0b1410); font: 600 1rem/1 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; text-decoration: none; border-radius: 0; transition: background-color 0.2s, color 0.2s, border-color 0.2s; } .ds-btn-ghost .ds-icon { width: 1.15em; height: 1.15em; transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn-ghost:hover { background: var(--ink, #0b1410); color: var(--lime, #c8f23a); } .ds-btn-ghost:hover .ds-icon { transform: translate(2px, -2px); } .ds-btn-ghost:active { transform: translateY(1px); } .ds-btn-ghost:focus-visible { outline: 3px solid var(--ink, #0b1410); outline-offset: 3px; }"
+      "refersTo": "pill-ink",
+      "description": "Primary action: ink fill with lime label.",
+      "html": "<a class=\"ds-pill-ink\" href=\"#\">Open live app <svg width=\"16\" height=\"16\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.5\" d=\"M6 18L18 6M18 15V6H9\"/></svg></a>",
+      "css": ".ds-pill-ink { display: inline-flex; align-items: center; gap: 8px; padding: 12px 22px; border: 1.5px solid var(--ink, #0b1410); border-radius: 999px; background: var(--ink, #0b1410); box-shadow: 0 2px 0 var(--ink, #0b1410); color: var(--lime, #c8f23a); font: 600 1rem/1.2 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; text-decoration: none; cursor: pointer; transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-pill-ink:hover { transform: translateY(-1px); box-shadow: 0 3px 0 var(--ink, #0b1410); } .ds-pill-ink:active { transform: translateY(2px); box-shadow: 0 0 0 var(--ink, #0b1410); } .ds-pill-ink:focus-visible { outline: 2.5px solid var(--violet, #7c5cff); outline-offset: 3px; }"
     },
     {
-      "name": "Lime Button (on forest)",
-      "kind": "button",
-      "refersTo": "button-lime",
-      "description": "Primary action inside the forest contact section.",
-      "html": "<div class=\"ds-forest\"><button class=\"ds-btn-lime\" type=\"button\">Copy email</button></div>",
-      "css": ".ds-forest { background: var(--forest, #0e2a1f); padding: 24px; } .ds-btn-lime { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border: 1px solid var(--lime, #c8f23a); background: var(--lime, #c8f23a); color: var(--ink, #0b1410); font: 600 1rem/1 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; border-radius: 0; cursor: pointer; transition: background-color 0.2s, border-color 0.2s; } .ds-btn-lime:hover { background: #fff; border-color: #fff; } .ds-btn-lime:active { transform: translateY(1px); } .ds-btn-lime:focus-visible { outline: 3px solid var(--lime, #c8f23a); outline-offset: 3px; }"
-    },
-    {
-      "name": "Outline Light Button (on forest)",
-      "kind": "button",
-      "refersTo": "button-outline-light",
-      "description": "Secondary links (LinkedIn, GitHub) on the forest close.",
-      "html": "<div class=\"ds-forest-2\"><a class=\"ds-btn-outline-light\" href=\"#\">GitHub</a></div>",
-      "css": ".ds-forest-2 { background: var(--forest, #0e2a1f); padding: 24px; } .ds-btn-outline-light { display: inline-flex; align-items: center; gap: 10px; padding: 15px 22px; border: 1px solid color-mix(in srgb, #f4f6ef 45%, transparent); background: transparent; color: var(--ground, #f4f6ef); font: 600 1rem/1 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; text-decoration: none; border-radius: 0; transition: background-color 0.2s, color 0.2s, border-color 0.2s; } .ds-btn-outline-light:hover { background: var(--ground, #f4f6ef); border-color: var(--ground, #f4f6ef); color: var(--ink, #0b1410); } .ds-btn-outline-light:focus-visible { outline: 3px solid var(--lime, #c8f23a); outline-offset: 3px; }"
-    },
-    {
-      "name": "Header Navigation",
-      "kind": "nav",
-      "refersTo": "nav-cta",
-      "description": "Sticky tone-following header with growing underlines and an ink Contact CTA (shown on lime).",
-      "html": "<header class=\"ds-header\"><a class=\"ds-brand\" href=\"#\">Vrajesh Nasit</a><nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Experience</a><a href=\"#\">About</a><a class=\"ds-nav-cta\" href=\"#\">Contact</a></nav></header>",
-      "css": ".ds-header { display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding-inline: 24px; background: var(--lime, #c8f23a); color: var(--ink, #0b1410); border-bottom: 1px solid color-mix(in srgb, currentColor 16%, transparent); } .ds-brand { font: 700 1.125rem \"Funnel Display Variable\", \"Helvetica Neue\", Arial, sans-serif; letter-spacing: -0.03em; color: inherit; text-decoration: none; } .ds-nav { display: flex; align-items: center; gap: 28px; font: 500 0.9375rem \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; } .ds-nav a { color: inherit; text-decoration: none; padding-block: 6px; background: linear-gradient(currentColor, currentColor) 0 100% / 0 1.5px no-repeat; transition: background-size 0.3s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover, .ds-nav a[aria-current=\"page\"] { background-size: 100% 1.5px; } .ds-nav a:focus-visible { outline: 3px solid var(--ink, #0b1410); outline-offset: 3px; } .ds-nav .ds-nav-cta { padding: 8px 14px; background: var(--ink, #0b1410); color: var(--lime, #c8f23a); background-image: none; transition: background-color 0.2s; } .ds-nav .ds-nav-cta:hover { background: var(--forest, #0e2a1f); }"
-    },
-    {
-      "name": "Stack Chip",
+      "name": "Word Pills",
       "kind": "chip",
-      "refersTo": "stack-chip",
-      "description": "Static mono technology chip with an ink hairline.",
-      "html": "<ul class=\"ds-stack\"><li>Next.js</li><li>TypeScript</li><li>PostgreSQL</li></ul>",
-      "css": ".ds-stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; padding: 0; list-style: none; } .ds-stack li { padding: 5px 10px; border: 1px solid var(--ink, #0b1410); color: var(--ink, #0b1410); font: 400 0.8125rem/1.2 \"JetBrains Mono Variable\", ui-monospace, Menlo, Consolas, monospace; border-radius: 0; }"
+      "refersTo": "word-pill-violet",
+      "description": "Names and words set in pills inside display statements: violet, orange, lime, plain.",
+      "html": "<p class=\"ds-statement\">Built at <span class=\"ds-wp ds-wp-violet\">Wave Life Sciences</span> and <span class=\"ds-wp ds-wp-orange\">Duma Info Services</span>, code <span class=\"ds-wp ds-wp-lime\">and</span> <span class=\"ds-wp ds-wp-plain\">interface</span>.</p>",
+      "css": ".ds-statement { font: 700 2rem/1.3 \"Funnel Display Variable\", \"Helvetica Neue\", Arial, sans-serif; letter-spacing: -0.03em; color: var(--ink, #0b1410); } .ds-wp { display: inline-block; padding: 0 0.32em 0.04em; border: 2px solid var(--ink, #0b1410); border-radius: 999px; box-shadow: 0 3px 0 var(--ink, #0b1410); line-height: 1.05; white-space: nowrap; font-size: 0.9em; } .ds-wp-violet { background: var(--violet, #7c5cff); color: #fff; } .ds-wp-orange { background: var(--orange, #ff7a1a); color: var(--ink, #0b1410); } .ds-wp-lime { background: var(--lime, #c8f23a); color: var(--ink, #0b1410); } .ds-wp-plain { background: #fff; color: var(--ink, #0b1410); }"
     },
     {
-      "name": "Live Tag",
-      "kind": "chip",
-      "refersTo": "live-tag",
-      "description": "Ink chip with a lime dot: the running / live status language, reused by the future agents feed.",
-      "html": "<a class=\"ds-live\" href=\"#\"><span class=\"ds-live-dot\" aria-hidden=\"true\"></span>Live</a>",
-      "css": ".ds-live { display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px; background: var(--ink, #0b1410); color: var(--ground, #f4f6ef); font: 600 0.8125rem/1.2 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; text-decoration: none; border-radius: 0; } .ds-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime, #c8f23a); } .ds-live:hover { background: var(--forest, #0e2a1f); color: var(--lime, #c8f23a); } .ds-live:focus-visible { outline: 3px solid var(--ink, #0b1410); outline-offset: 3px; }"
-    },
-    {
-      "name": "Project Frame",
-      "kind": "card",
-      "refersTo": "frame-bar",
-      "description": "Signature: a live project screenshot in square browser chrome with a lime URL bar and Live tag.",
-      "html": "<a class=\"ds-frame\" href=\"#\"><span class=\"ds-frame-bar\"><span>bindbench.vercel.app</span><span class=\"ds-frame-live\"><span class=\"ds-frame-dot\"></span>Live</span></span><span class=\"ds-frame-shot\"></span></a>",
-      "css": ".ds-frame { display: block; max-width: 520px; border: 1px solid var(--ink, #0b1410); background: #fff; color: var(--ink, #0b1410); text-decoration: none; overflow: hidden; } .ds-frame-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 9px 14px; border-bottom: 1px solid var(--ink, #0b1410); background: var(--lime, #c8f23a); font: 400 0.75rem/1.2 \"JetBrains Mono Variable\", ui-monospace, Menlo, Consolas, monospace; } .ds-frame-live { display: inline-flex; align-items: center; gap: 7px; padding: 4px 9px; background: var(--ink, #0b1410); color: var(--ground, #f4f6ef); font: 600 0.8125rem/1.2 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; } .ds-frame-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--lime, #c8f23a); } .ds-frame-shot { display: block; aspect-ratio: 16 / 9; background: linear-gradient(#f4f6ef, #f4f6ef) 16px 16px / 40% 10px no-repeat, linear-gradient(rgb(11 20 16 / 0.18), rgb(11 20 16 / 0.18)) 16px 44px / 90% 1px no-repeat, #fff; transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1); } .ds-frame:hover .ds-frame-shot { transform: scale(1.015); } .ds-frame:focus-visible { outline: 3px solid var(--ink, #0b1410); outline-offset: 3px; }"
-    },
-    {
-      "name": "Project Index Row",
+      "name": "Two-Tone Heading",
       "kind": "custom",
-      "refersTo": "index-row-hover",
-      "description": "Ruled four-column row that fills lime on hover or focus-within.",
-      "html": "<ul class=\"ds-index\"><li class=\"ds-index-row\"><h3>BindBench</h3><p>Screening workbench that ranks compounds against protein targets.</p><p class=\"ds-index-stack\">Next.js · TypeScript · PostgreSQL</p><a class=\"ds-index-link\" href=\"#\">Source</a></li></ul>",
-      "css": ".ds-index { margin: 0; padding: 0; list-style: none; border-top: 1px solid var(--ink, #0b1410); color: var(--ink, #0b1410); font-family: \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; } .ds-index-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 2fr) minmax(0, 1.6fr) 6rem; align-items: baseline; gap: 8px 28px; padding: 22px 0; border-bottom: 1px solid rgb(11 20 16 / 0.18); transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-index-row h3 { margin: 0; font: 600 1.5rem/1 \"Funnel Display Variable\", \"Helvetica Neue\", Arial, sans-serif; letter-spacing: -0.03em; } .ds-index-row p { margin: 0; color: var(--muted, #46524b); font-size: 1rem; } .ds-index-row .ds-index-stack { color: inherit; font: 400 0.8125rem/1.5 \"JetBrains Mono Variable\", ui-monospace, Menlo, Consolas, monospace; } .ds-index-link { justify-self: end; font-weight: 600; color: inherit; text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.28em; } .ds-index-link:hover { background: var(--ink, #0b1410); color: var(--lime, #c8f23a); text-decoration: none; } .ds-index-link:focus-visible { outline: 3px solid var(--ink, #0b1410); outline-offset: 3px; } .ds-index-row:hover, .ds-index-row:focus-within { background: var(--lime, #c8f23a); } .ds-index-row:hover p, .ds-index-row:focus-within p { color: var(--ink, #0b1410); }"
+      "refersTo": "headline",
+      "description": "Ink first line, muted second line on its own block.",
+      "html": "<h2 class=\"ds-duo\">Selected work. <span class=\"ds-dim\">All of it live.</span></h2>",
+      "css": ".ds-duo { margin: 0; font: 700 clamp(2.4rem, 5.6vw, 4.75rem)/1.02 \"Funnel Display Variable\", \"Helvetica Neue\", Arial, sans-serif; letter-spacing: -0.03em; color: var(--ink, #0b1410); text-wrap: balance; } .ds-dim { display: block; color: var(--mute, #656e68); }"
+    },
+    {
+      "name": "Header Pills",
+      "kind": "nav",
+      "refersTo": "nav-link-active",
+      "description": "Photo-avatar mark, centered nav pill, mail pill with Copy.",
+      "html": "<div class=\"ds-head\"><a class=\"ds-hp ds-mark\" href=\"#\"><span class=\"ds-av\"></span>Vrajesh</a><nav class=\"ds-hp ds-nav\"><a href=\"#\" aria-current=\"page\">Work</a><a href=\"#\">Process</a><a href=\"#\">Toolkit</a><a href=\"#\">About</a></nav><div class=\"ds-hp ds-mail\"><a href=\"#\">name@example.edu</a><button class=\"ds-copy\" type=\"button\">Copy</button></div></div>",
+      "css": ".ds-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; } .ds-hp { display: inline-flex; align-items: center; gap: 8px; border: 1.5px solid var(--ink, #0b1410); border-radius: 999px; background: #fff; box-shadow: 0 2px 0 var(--ink, #0b1410); color: var(--ink, #0b1410); font: 600 0.875rem/1.2 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; } .ds-hp a { color: inherit; text-decoration: none; } .ds-mark { padding: 4px 12px 4px 4px; font-family: \"Funnel Display Variable\", \"Helvetica Neue\", Arial, sans-serif; font-weight: 800; letter-spacing: -0.02em; } .ds-av { width: 28px; height: 28px; border-radius: 50%; background: var(--panel, #f5f6f2); } .ds-nav { gap: 2px; padding: 4px; } .ds-nav a { padding: 6px 12px; border-radius: 999px; transition: background-color 0.2s; } .ds-nav a:hover, .ds-nav a[aria-current=\"page\"] { background: var(--stage, #f1f5e3); } .ds-mail { padding: 4px 4px 4px 14px; font-weight: 500; } .ds-copy { padding: 5px 12px; border: 0; border-radius: 999px; background: var(--ink, #0b1410); color: var(--lime, #c8f23a); font: 700 0.8125rem/1.2 \"Hanken Grotesk Variable\", \"Helvetica Neue\", Arial, sans-serif; cursor: pointer; transition: background-color 0.2s, color 0.2s; } .ds-copy:hover { background: var(--violet, #7c5cff); color: #fff; } .ds-copy:focus-visible, .ds-nav a:focus-visible { outline: 2.5px solid var(--violet, #7c5cff); outline-offset: 3px; }"
+    },
+    {
+      "name": "Project Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "Panel card with copy, mono tags, action pills and a real screenshot in a browser frame.",
+      "html": "<article class=\"ds-card\"><div class=\"ds-card-copy\"><h3>BindBench</h3><p>Ranks compounds against protein targets.</p><ul class=\"ds-tags\"><li>Next.js</li><li>PostgreSQL</li></ul></div><a class=\"ds-shot\" href=\"#\"><span class=\"ds-bar\"><span>bindbench.vercel.app</span><span class=\"ds-live\">Live</span></span><span class=\"ds-img\"></span></a></article>",
+      "css": ".ds-card { display: flex; flex-direction: column; max-width: 420px; border: 1px solid var(--line, rgb(11 20 16 / 0.12)); border-radius: 22px; background: var(--panel, #f5f6f2); overflow: hidden; } .ds-card-copy { display: flex; flex-direction: column; gap: 12px; padding: 26px; } .ds-card-copy h3 { margin: 0; font: 700 1.75rem/1.02 \"Funnel Display Variable\", \"Helvetica Neue\", Arial, sans-serif; letter-spacing: -0.03em; } .ds-card-copy p { margin: 0; color: var(--soft, #4f5852); } .ds-tags { display: flex; gap: 6px; margin: 0; padding: 0; list-style: none; } .ds-tags li { padding: 3px 10px; border: 1px solid var(--line, rgb(11 20 16 / 0.12)); border-radius: 999px; background: #fff; font: 500 0.75rem/1.5 \"JetBrains Mono Variable\", ui-monospace, monospace; } .ds-shot { display: block; margin: 0 20px 20px; border: 1px solid var(--line, rgb(11 20 16 / 0.12)); border-radius: 14px; background: #fff; overflow: hidden; text-decoration: none; color: var(--soft, #4f5852); } .ds-shot:focus-visible { outline: 2.5px solid var(--violet, #7c5cff); outline-offset: 3px; } .ds-bar { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-bottom: 1px solid var(--line, rgb(11 20 16 / 0.12)); font: 500 0.6875rem/1.2 \"JetBrains Mono Variable\", ui-monospace, monospace; } .ds-live { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; background: var(--ink, #0b1410); color: #fff; font: 700 0.6875rem/1.5 \"Hanken Grotesk Variable\", sans-serif; } .ds-live::before { content: \"\"; width: 6px; height: 6px; border-radius: 50%; background: var(--lime, #c8f23a); } .ds-img { display: block; aspect-ratio: 16 / 9; background: var(--panel, #f5f6f2); transition: transform 0.7s cubic-bezier(0.16, 1, 0.3, 1); } .ds-shot:hover .ds-img { transform: scale(1.02); }"
+    },
+    {
+      "name": "Tile",
+      "kind": "card",
+      "refersTo": "tile-demo",
+      "description": "Panel tile with an inset white demo that names what it is in a mono tag.",
+      "html": "<article class=\"ds-tile\"><div class=\"ds-tile-demo\"><span class=\"ds-tile-tag\">Empty state, no feed yet</span><span class=\"ds-soon\">In progress</span></div><div class=\"ds-tile-copy\"><h3>Agents, at work</h3><p>Nothing here is simulated.</p></div></article>",
+      "css": ".ds-tile { max-width: 360px; border: 1px solid var(--line, rgb(11 20 16 / 0.12)); border-radius: 22px; background: var(--panel, #f5f6f2); overflow: hidden; } .ds-tile-demo { position: relative; display: grid; place-items: center; min-height: 200px; margin: 12px 12px 0; padding: 44px 16px 20px; border: 1px solid var(--line, rgb(11 20 16 / 0.12)); border-radius: 14px; background: #fff; } .ds-tile-tag { position: absolute; top: 12px; left: 12px; color: var(--mute, #656e68); font: 500 0.6875rem/1.2 \"JetBrains Mono Variable\", ui-monospace, monospace; } .ds-soon { display: inline-flex; align-items: center; gap: 6px; padding: 2px 8px; border-radius: 999px; background: var(--ink, #0b1410); color: #fff; font: 700 0.6875rem/1.5 \"Hanken Grotesk Variable\", sans-serif; } .ds-soon::before { content: \"\"; width: 6px; height: 6px; border-radius: 50%; background: var(--orange, #ff7a1a); } .ds-tile-copy { padding: 16px 20px 20px; } .ds-tile-copy h3 { margin: 0; font: 700 1.25rem/1.02 \"Funnel Display Variable\", \"Helvetica Neue\", Arial, sans-serif; letter-spacing: -0.02em; } .ds-tile-copy p { margin: 4px 0 0; color: var(--soft, #4f5852); font-size: 0.9375rem; }"
+    },
+    {
+      "name": "Process Stepper",
+      "kind": "custom",
+      "refersTo": "pill",
+      "description": "Five-step stepper on the stage; the active step becomes an outlined pill with the ledge.",
+      "html": "<ol class=\"ds-stepper\"><li><button class=\"ds-step\" type=\"button\">Problem</button></li><li><button class=\"ds-step\" type=\"button\">Data</button></li><li><button class=\"ds-step is-active\" type=\"button\" aria-current=\"step\">Model</button></li><li><button class=\"ds-step\" type=\"button\">Interface</button></li><li><button class=\"ds-step\" type=\"button\">Ship</button></li></ol>",
+      "css": ".ds-stepper { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 6px; margin: 0; padding: 16px; list-style: none; background: var(--stage, #f1f5e3); } .ds-stepper li { display: inline-flex; align-items: center; gap: 6px; } .ds-stepper li + li::before { content: \"\"; width: 18px; height: 1.5px; background: var(--mute, #656e68); } .ds-step { padding: 6px 12px; border: 1.5px solid transparent; border-radius: 999px; background: transparent; color: var(--soft, #4f5852); font: 600 0.875rem/1.2 \"Hanken Grotesk Variable\", sans-serif; cursor: pointer; transition: color 0.2s, background-color 0.2s, border-color 0.2s, box-shadow 0.2s; } .ds-step:hover { color: var(--ink, #0b1410); } .ds-step.is-active { border-color: var(--ink, #0b1410); background: #fff; color: var(--ink, #0b1410); box-shadow: 0 2px 0 var(--ink, #0b1410); } .ds-step:focus-visible { outline: 2.5px solid var(--violet, #7c5cff); outline-offset: 3px; }"
+    },
+    {
+      "name": "Roles List",
+      "kind": "custom",
+      "refersTo": "title",
+      "description": "Roles under a 1.5px ink rule with hairline dividers and mono dates.",
+      "html": "<ol class=\"ds-roles\"><li><div><h3>Software Engineer Intern</h3><p>Wave Life Sciences</p></div><span>USA</span><p class=\"ds-when\">Jan 2026 - Sep 2026</p></li></ol>",
+      "css": ".ds-roles { margin: 0; padding: 0; list-style: none; border-top: 1.5px solid var(--ink, #0b1410); } .ds-roles li { display: grid; grid-template-columns: 2fr 1fr auto; gap: 6px 28px; align-items: baseline; padding: 24px 0; border-bottom: 1px solid var(--line, rgb(11 20 16 / 0.12)); } .ds-roles h3 { margin: 0; font: 700 1.4rem/1.02 \"Funnel Display Variable\", \"Helvetica Neue\", Arial, sans-serif; letter-spacing: -0.02em; } .ds-roles p, .ds-roles span { margin: 0; color: var(--soft, #4f5852); } .ds-when { color: var(--ink, #0b1410) !important; font: 500 0.8125rem/1.4 \"JetBrains Mono Variable\", ui-monospace, monospace; text-align: right; }"
     }
   ],
   "narrative": {
-    "northStar": "The Passing Build",
-    "overview": "The site reads like a product whose checks have all gone green. Signal lime is the colour of a passing build and a running service: it floods the first viewport, it lights the browser bar of every live project frame, and it is the dot inside every \"Live\" tag. Everything else is quiet engineering paper - an ink-on-cool-off-white sheet ruled with hairlines, square at every corner, set in a tight grotesk display face with tabular numerals throughout.\n\nDensity is editorial rather than dashboard: large display statements, a 12-column grid with generous section padding, and dense information only where it is data (the README-style project definitions, the project index, the role list, the toolkit). Proof is carried by real artifacts, not decoration: the owner's own product screenshots in framed browser chrome and one portrait, each raster carrying its provenance. There are no illustrations, no gradients-as-mood, no shadows. The system explicitly rejects the category default of a dark terminal with a neon accent and a grid of identical project cards; this world replaces the previous monsoon and peacock world entirely, and nothing from it carries forward.\n\nPages move through three tones only - lime field, ground sheet, forest close - and the sticky header retints itself to whichever tone is beneath it. Motion is choreographed but never required: Lenis is the only smooth-scroll engine, GSAP ScrollTrigger drives word-split heading reveals and the stacking project panels, and under reduced motion everything renders in its final state with native scrolling.",
+    "northStar": "The Workbench in Daylight",
+    "overview": "A white, airy page where the work is shown being built rather than claimed. Ink type sits on a pure white ground; every headline speaks twice, a confident ink first line and a muted second line that answers it. Controls are outlined pills that feel like physical tokens: a 1.5px ink outline sitting on a 2px ink ledge, so they read as pressable objects without heavy shadow. Color is spent sparingly and with meaning: lime means shipped, live or primary; violet and orange are reserved for word pills inside statements and for focus.\n\nThe page has a story order: meet the person (a halftone portrait drawn live in ink dots from the real headshot), read one statement, watch one real project assemble in a pinned process stage, scan live work in browser-framed screenshots, then the toolkit, roles and contact. Density is low and generous, with dense information only inside framed illustrations and data rows. Pale-lime stage panels mark the places where something is demonstrated or played with.\n\nMotion is the second layer, never the first. GSAP with ScrollTrigger and Draggable choreographs, Lenis is the single smooth-scroll engine, and under reduced motion or without JavaScript every surface renders its finished state. Honesty is part of the look: illustrative UI is labeled as sample data, and nothing about the agents feed is simulated. The world refuses the dark-terminal developer default.",
     "keyCharacteristics": [
-      "Drenched signal-lime first viewport; lime elsewhere means \"live / running / passing\".",
-      "Ink on cool off-white, closed by a deep forest section and footer.",
-      "Square corners and 1px hairline rules everywhere; the only circles are status dots.",
-      "Funnel Display headings, Hanken Grotesk text, JetBrains Mono strictly for data.",
-      "Projects shown as working artifacts: framed screenshot with a URL bar and Live tag, beside Problem / Build / Scope.",
-      "Choreographed scroll (Lenis + GSAP) that degrades to final states under reduced motion."
+      "White ground, ink text, two-tone Funnel Display headlines with a muted second line.",
+      "Outlined pills on a 2px ink drop as the one control and label shape.",
+      "Lime as the ship and live signal; violet and orange only in word pills and focus.",
+      "Pale-lime stage panels for demonstration and play; pale panel cards for work.",
+      "Real assets only: halftone of the real headshot, real product screenshots in browser frames.",
+      "Motion that reveals and scrubs, with a complete static fallback."
     ],
     "rules": [
-      { "name": "The Running Signal Rule", "body": "On ground sections lime appears only as live-artifact chrome or state: the frame bar, the Live dot, row hover, selection. As a field it is used full-bleed (hero, band, 404), never as a tinted panel or card fill.", "section": "colors" },
-      { "name": "The Three Tones Rule", "body": "Every section declares one tone - lime, ground or forest - and the header takes that tone as it scrolls under it. No fourth surface colour exists.", "section": "colors" },
-      { "name": "The Lime-Never-On-Paper Rule", "body": "Lime is never text on ground or white; it is text only on ink or forest.", "section": "colors" },
-      { "name": "The Mono Is Data Rule", "body": "JetBrains Mono is used only for technology stacks, toolkit lists, dates and URLs. Never for headings, labels, buttons or prose.", "section": "typography" },
-      { "name": "The Tight Display Rule", "body": "Every display and heading role is Funnel Display at 600 or heavier, tracked -0.02em to -0.035em, line-height at or under 1, with balanced wrapping. Headings sit directly on the page with no eyebrow or kicker above them.", "section": "typography" },
-      { "name": "The Hairline Rule", "body": "Structure is drawn with 1px lines - solid ink for object edges and section tops, translucent rule for row dividers. Never a shadow, glow or blur.", "section": "elevation" },
-      { "name": "The Square Corner Rule", "body": "Nothing is rounded except a status dot. A rounded rectangle anywhere is a defect.", "section": "shapes" }
+      {
+        "name": "The Lime Means Live Rule",
+        "body": "Lime marks shipped, live, primary or complete. It never decorates a surface that is not one of those.",
+        "section": "colors"
+      },
+      {
+        "name": "The Word Pill Rule",
+        "body": "Violet and orange fills appear only as word pills inside display statements (and violet as focus and progress). They are never section backgrounds or card fills.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two-Tone Rule",
+        "body": "Every page and section heading is two lines of thought: ink first, muted second (mute). The muted line answers or qualifies the first.",
+        "section": "typography"
+      },
+      {
+        "name": "The Margin Note Rule",
+        "body": "Kalam is used for at most one aside per section, in ink violet, and never for body copy or anything a reader must read.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono Is Data Rule",
+        "body": "JetBrains Mono marks code, URLs, tech names in tags, dates and numbers. Never prose.",
+        "section": "typography"
+      },
+      {
+        "name": "The Ledge Rule",
+        "body": "Hard ink offsets are straight down only (0 Npx 0), never diagonal, and only under outlined ink-bordered objects: pills, word pills, the toast, the portrait.",
+        "section": "elevation"
+      }
     ],
     "dos": [
-      "**Do** open with a full-bleed signal-lime field and close with forest; keep content sections on ground.",
-      "**Do** show work as a project frame: real owner-made screenshot, lime URL bar in mono, ink Live tag, 16:9 crop from the top left, with provenance kept beside the raster.",
-      "**Do** use the ink Live chip with a lime dot for anything that is running or live, including future agent status.",
-      "**Do** draw structure with 1px ink rules and rgb(11 20 16 / 0.18) row hairlines, at square corners.",
-      "**Do** set headings in Funnel Display at 600 to 650 with -0.02em to -0.035em tracking and balanced wrapping.",
-      "**Do** reveal headings word by word with expo-out from 115% below, once, and render every final state immediately under reduced motion.",
-      "**Do** keep Lenis as the only smooth-scroll engine and route in-page anchors through it with the header offset."
+      "**Do** write every heading as two tones: ink first line, mute second line.",
+      "**Do** use the outlined pill (1.5px ink, 0 2px 0 ink drop) for every button, link-button and tag-like label that speaks.",
+      "**Do** keep lime for shipped, live, primary and complete states.",
+      "**Do** label any illustrative UI as sample data or illustration, and link to the real thing.",
+      "**Do** show real projects through their real screenshots inside the white browser frame with a mono URL bar.",
+      "**Do** render the final state of every animated surface without JavaScript and under reduced motion; Lenis is the only smooth scroll, GSAP the only animation engine.",
+      "**Do** use JetBrains Mono for code, data, URLs and dates, and Kalam only for one margin note per section."
     ],
     "donts": [
-      "**Don't** use box shadows, glows or blurs; depth is tone, hairlines and stacking.",
-      "**Don't** round any corner other than a status dot.",
-      "**Don't** use JetBrains Mono outside stacks, toolkit lists, dates and URLs.",
-      "**Don't** set lime text on ground or white, or use lime as a tinted card or panel fill.",
-      "**Don't** put eyebrows, kickers or uppercase labels above headings.",
-      "**Don't** build a dark terminal theme with a neon accent, or a grid of identical project cards.",
-      "**Don't** bring back any monsoon, peacock, Krishna or devotional imagery from the previous world.",
-      "**Don't** use stock, generated or illustrative imagery; rasters are the owner's own screenshots and portrait."
+      "**Don't** fabricate agent activity, metrics, logos or testimonials; an empty state that says it is empty is the honest version.",
+      "**Don't** use violet or orange as surface fills outside word pills.",
+      "**Don't** use diagonal or blurred offset shadows on pills; the ledge is straight down and hard.",
+      "**Don't** set body copy in Kalam or in mono.",
+      "**Don't** add a second smooth-scroll library or CSS scroll-behavior smoothing alongside Lenis.",
+      "**Don't** use the em dash character anywhere in copy; use a plain hyphen.",
+      "**Don't** drift into the dark-terminal developer look."
     ]
   }
 }

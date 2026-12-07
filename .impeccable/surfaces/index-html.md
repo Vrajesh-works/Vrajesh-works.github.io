@@ -8,16 +8,15 @@ related_targets: ["about.html"]
 # Surface brief: portfolio home (index.html) and about.html
 
 Mode: Persuade. A recruiter must believe the engineering is real and reach email, LinkedIn or GitHub.
-Audience and proof: recruiters and hiring managers; five real projects (live app plus source), three real roles, one portrait. No logos, metrics or testimonials exist; none are invented.
-Constraints: static GitHub Pages, Vite + TypeScript, readable without JavaScript, reduced motion renders final states. Agents showcase is a future page: leave a typed feed contract, ship no agent UI and no sample data.
-Memorable moment: the drenched signal-lime first viewport, and projects shown as working product artifacts beside their README-style problem, build and limits.
-Unresolved: resume PDF; real agents feed.
+Audience and proof: recruiters and hiring managers; five real projects (live app plus source), three real roles, two real photos (headshot cutout, mountain portrait). No logos, metrics or testimonials exist; none are invented. Demo UI inside the process stage is illustration with sample data and is labeled as such.
+Constraints: static GitHub Pages, Vite + TypeScript, readable without JavaScript, reduced motion renders final states. Agents showcase stays a future page (docs/AGENTS-FEED.md); at most an honest "in progress" note, no sample agent data.
+Memorable moment: the halftone portrait built live from the real headshot, and the pinned process stage that assembles a BindBench-style product step by step.
 
 ## Direction contract
 
-THESIS: A software engineer with design in mind. The site is itself a well-built product, and each project is shown as a working artifact with its honest limits. It refuses the category default of a dark terminal with a neon accent and a card grid of identical tiles.
-OWN-WORLD: Drenched signal-lime (#C8F23A) field in the hero, ink (#0B1410) type, cool off-white ground (#F4F6EF), deep forest (#0E2A1F) for the close. Lime is the "running / passing" colour and later the agents status language. Funnel Display for display, Hanken Grotesk for text, JetBrains Mono only for stack and data. Hairline rules, square corners, tabular numerals, themed selection and focus.
-STORY: Visitor understands who this is in one line, sees real shipped work with source, then reaches contact in under one scroll from anywhere.
-FIRST VIEWPORT: Full-bleed lime. Name and role small top-left in the nav, huge two-line display statement "Software engineer with design in mind." left-aligned across eight columns, one dry supporting sentence and two actions (See the work, Email me) bottom-left, a compact availability line and location bottom-right. No image, no eyebrow.
-FORM: Pinned to the user's references (deckerj.com, kyh.io/showcase, tubaozkan.com, paulfey.me/about): first-person dry copy, proof via mini product artifacts, dense project index, one drag/scroll signature on About, Lenis plus GSAP. seed: none (pinned) "Pin to your references"
+THESIS: A software engineer with design in mind, told the way a product designer tells it: show the work being built, not a list of claims. Base concept pinned to deckerj.com (structure, pacing, interaction grammar), rebuilt with Vrajesh's own content, palette, type and assets. Refuses the dark-terminal developer default.
+OWN-WORLD: White ground, ink #0b1410 type, two-tone headlines with a muted second line, pale-lime stage panels, outlined pills with a 2px ink drop, lime #c8f23a as "ship / live", violet and orange word pills. Funnel Display headlines, Hanken Grotesk text, Kalam for handwritten asides (the hero note and the toolkit drag hint, never body copy), JetBrains Mono for code tokens and data.
+STORY: Visitor meets the person (halftone portrait), reads one sentence of who and where, watches one real project get built, scans the live work, sees the AI and toolkit, reaches contact.
+FIRST VIEWPORT: Pill header (photo-avatar mark, centered section nav, email pill with Copy; the build skill requires photos for avatars, so the mark carries the real headshot instead of initials; the header hides while scrolling down and returns on the way up). Centered two-line headline "I build software / with design in mind." with one subline, halftone portrait below it, floating code tokens around the head (desktop only: at 760px and below the portrait spans the full width, so there are no margins to hold them), a Kalam aside pointing at the portrait, and a "Hi, I'm Vrajesh" speech pill.
+FORM: Pinned to the user's words: "make base as https://www.deckerj.com/ you can just copy the full website concept design elements". seed: none (pinned)
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
