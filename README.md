@@ -1,6 +1,6 @@
 # Vrajesh Nasit - Portfolio
 
-Personal site of a software engineer with design in mind. Live at https://vrajesh-works.github.io/.
+Personal site of a software engineer who builds AI products with the user in mind. Live at https://vrajesh-works.github.io/.
 
 ## Stack
 

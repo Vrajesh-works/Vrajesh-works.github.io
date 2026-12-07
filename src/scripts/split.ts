@@ -14,11 +14,12 @@ function wrapNode(node: Node, out: HTMLElement[], hidden: boolean): void {
     }
     if (child.nodeType !== Node.TEXT_NODE) continue;
 
-    const parts = (child.textContent ?? "").split(/(\s+)/);
+    // Split on breaking whitespace only, so a no-break space keeps its words together.
+    const parts = (child.textContent ?? "").split(/([ \t\n\r\f]+)/);
     const frag = document.createDocumentFragment();
     for (const part of parts) {
       if (!part) continue;
-      if (/^\s+$/.test(part)) {
+      if (/^[ \t\n\r\f]+$/.test(part)) {
         frag.appendChild(document.createTextNode(" "));
         continue;
       }

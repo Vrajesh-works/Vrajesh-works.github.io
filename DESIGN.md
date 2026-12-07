@@ -1,6 +1,6 @@
 ---
 name: Vrajesh Nasit
-description: Software engineer with design in mind - a white-ground portfolio of outlined pills, two-tone headlines and work shown being built.
+description: Software engineer building AI products with the user in mind - a white-ground portfolio of outlined pills, two-tone headlines and work shown being built.
 colors:
   ground: "#ffffff"
   ink: "#0b1410"

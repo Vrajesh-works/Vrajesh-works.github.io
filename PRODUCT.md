@@ -35,7 +35,7 @@ Visitors arrive from a resume, LinkedIn, or an application link. The site is ser
 - Toolkit: TypeScript, JavaScript, Next.js, HTML and CSS; Python, FastAPI, PostgreSQL, Kafka; LangChain, pgvector, ChromaDB; Git, Vercel, Render, GitHub Pages.
 - Open decision: whether to add a resume PDF (none is in the repo).
 - Planned future feature (not built now, design must leave room for it): a live "agents" showcase page showing the user's AI agents and which project each is working on right now. Data source, update mechanism, and hosting (static site, so likely a published JSON feed) are undecided. Do not fabricate agent activity; until real data exists, the page must not appear or must be clearly labeled as a preview.
-- Owner self-description: a software engineer with design in mind.
+- Owner self-description: a software engineer who builds AI products with the user in mind. Positioning leans on user experience, product thinking and AI; it is not a design portfolio.
 
 ## Brand Commitments
 
