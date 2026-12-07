@@ -29,6 +29,21 @@
         ],
         "createdAt": "2026-12-07T03:42:05.997Z",
         "reason": "agent: full-bleed sections inset by .wrap padding clamp(20px,4vw,56px); verified in 1440 and 390 screenshots"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "hanken grotesk",
+        "createdAt": "2026-12-07T08:14:42.350Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "jetbrains mono",
+        "createdAt": "2026-12-07T08:14:43.895Z"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "funnel display",
+        "createdAt": "2026-12-07T08:14:46.940Z"
       }
     ]
   }
