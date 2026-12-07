@@ -332,7 +332,6 @@ ol {
   text-underline-offset: 0.28em;
 }
 .link:hover {
-  text-decoration-color: var(--lime);
   background: var(--ink);
   color: var(--lime);
   text-decoration: none;
@@ -402,6 +401,12 @@ ol {
 /* ---------- Sections ---------- */
 .section {
   padding-block: clamp(72px, 10vw, 144px);
+}
+.section--flush-end {
+  padding-bottom: 0;
+}
+.section--flush-start {
+  padding-top: 0;
 }
 .section-head {
   align-items: end;
@@ -489,6 +494,7 @@ ol {
   border: 1px solid var(--ink);
   background: var(--white);
   text-decoration: none;
+  overflow: hidden;
 }
 .frame-bar {
   display: flex;
@@ -508,9 +514,6 @@ ol {
   object-fit: cover;
   object-position: top left;
   transition: transform 0.6s var(--ease);
-}
-.frame {
-  overflow: hidden;
 }
 .frame:hover img {
   transform: scale(1.015);
@@ -678,7 +681,7 @@ ol {
   background: var(--forest);
   color: var(--ground);
   padding-block: 28px 36px;
-  border-top: 1px solid rgb(244 246 239 / 0.2);
+  border-top: 1px solid color-mix(in srgb, var(--ground) 20%, transparent);
   font-size: 0.9375rem;
 }
 .site-footer .wrap {
