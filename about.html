@@ -12,12 +12,12 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>About - Vrajesh Nasit</title>
-  <meta name="description" content="About Vrajesh Nasit, a software engineer drawn to where data, models and interfaces meet. Toolkit, education and how he works.">
+  <meta name="description" content="About Vrajesh Nasit, a software engineer drawn to where data, models and interfaces meet. How he works and what he has shipped.">
   <meta property="og:title" content="About - Vrajesh Nasit">
   <meta property="og:description" content="A software engineer drawn to where data, models and interfaces meet.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://vrajesh-works.github.io/about.html">
-  <meta name="theme-color" content="#f4f6ef">
+  <meta name="theme-color" content="#ffffff">
   <link rel="icon" href="/img/favicon.svg" type="image/svg+xml">
   <link rel="canonical" href="https://vrajesh-works.github.io/about.html">
   <script>
@@ -34,113 +34,111 @@
   </svg>
   <a class="skip-link" href="#main">Skip to content</a>
 
-  <header class="site-header" data-tone="ground">
+  <header class="site-header">
     <div class="wrap">
-      <a class="brand" href="/" aria-label="Vrajesh Nasit, home">Vrajesh Nasit</a>
-      <nav class="nav" aria-label="Main">
+      <a class="pill mark" href="/" aria-label="Vrajesh Nasit, home"><img src="/img/vrajesh-headshot.jpg" width="28" height="28" alt="">Vrajesh</a>
+      <nav class="pill nav" aria-label="Main">
         <a href="/#work">Work</a>
-        <a class="nav-hide-sm" href="/#experience">Experience</a>
+        <a href="/#process">Process</a>
+        <a href="/#toolkit">Toolkit</a>
         <a href="/about.html" aria-current="page">About</a>
-        <a class="nav-cta" href="/#contact">Contact</a>
       </nav>
+      <div class="pill mail">
+        <a href="mailto:nasit.v@northeastern.edu"><span class="addr">nasit.v@northeastern.edu</span><span class="addr-short">Email</span></a>
+        <button class="copy-btn" type="button" data-copy="nasit.v@northeastern.edu" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copy</span></button>
+      </div>
     </div>
   </header>
 
   <main id="main">
-    <section class="about-hero" data-tone="ground" aria-labelledby="about-title">
-      <div class="wrap">
-        <div class="grid">
-          <div class="about-copy">
-            <h1 id="about-title" data-hero data-hero-title>An engineer who cares how it feels to use.</h1>
-            <p class="lede" data-hero>I’m drawn to the place where data, models and interfaces meet.</p>
-            <p data-hero>My projects take me from biotech screening to equity analytics and execution algorithms. I enjoy connecting the pieces, then making the result easy for someone else to use.</p>
-            <p class="about-meta" data-hero><span>Education</span> Northeastern University</p>
-            <a class="btn" href="https://www.linkedin.com/in/vrajesh-nasit/" target="_blank" rel="noopener noreferrer" data-hero>Find me on LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
-          </div>
-          <figure class="portrait" data-hero>
-            <img src="/img/vrajesh-portrait.webp" width="800" height="1067" alt="Vrajesh Nasit on a mountain overlook above an autumn forest and lake" fetchpriority="high" decoding="async">
-          </figure>
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="wrap about-grid">
+        <div>
+          <h1 id="about-title" class="duo" data-hero-title>An engineer who cares <span class="dim">how it feels to use.</span></h1>
+          <p class="lede" data-hero>I’m drawn to the place where data, models and interfaces meet.</p>
+          <p class="lede" data-hero>My projects take me from biotech screening to equity analytics and execution algorithms. I enjoy connecting the pieces, then making the result easy for someone else to use.</p>
+          <p class="about-meta" data-hero>
+            <span class="pill">Northeastern University</span>
+            <a class="pill pill--ink" href="https://www.linkedin.com/in/vrajesh-nasit/" target="_blank" rel="noopener noreferrer">LinkedIn <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+            <a class="pill" href="https://github.com/Vrajesh-works" target="_blank" rel="noopener noreferrer">GitHub <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+          </p>
         </div>
+        <figure class="photo" data-hero>
+          <img src="/img/vrajesh-portrait.webp" width="800" height="1067" alt="Vrajesh Nasit on a mountain overlook above an autumn forest and lake" fetchpriority="high" decoding="async">
+          <span class="pill" aria-hidden="true">Away from the keyboard</span>
+        </figure>
       </div>
     </section>
 
-    <section class="section facts" data-tone="ground" aria-labelledby="toolkit-title">
+    <section class="section section--tight" aria-labelledby="practice-title">
       <div class="wrap">
-        <div class="grid facts-grid">
-          <h2 id="toolkit-title" data-split>Toolkit</h2>
-          <dl class="facts-body toolkit" data-stagger>
-            <div><dt>Interfaces</dt><dd>TypeScript, JavaScript, Next.js, HTML &amp; CSS</dd></div>
-            <div><dt>Systems &amp; data</dt><dd>Python, FastAPI, PostgreSQL, Kafka</dd></div>
-            <div><dt>AI applications</dt><dd>LangChain, pgvector, ChromaDB, model integrations</dd></div>
-            <div><dt>Shipping</dt><dd>Git, Vercel, Render, GitHub Pages</dd></div>
-          </dl>
+        <div class="section-head">
+          <h2 id="practice-title" class="duo" data-split>How I work. <span class="dim">Four habits.</span></h2>
+          <p class="lede" data-reveal>The same loop runs through every project, whatever the stack.</p>
         </div>
+        <ol class="steps" data-stagger>
+          <li><h3>Find the real problem</h3><p>Start with a person and a need. Understand what would make their work easier.</p></li>
+          <li><h3>Build the foundation</h3><p>Get the data, model and core behavior working together before adding layers.</p></li>
+          <li><h3>Make it feel simple</h3><p>Turn complex behavior into an interface that makes the next step clear.</p></li>
+          <li><h3>Ship, learn, refine</h3><p>Deploy it, document the decisions, and keep improving the experience.</p></li>
+        </ol>
       </div>
     </section>
 
-    <section class="section facts" data-tone="ground" aria-labelledby="practice-title">
+    <section class="section section--tight" aria-labelledby="shelf-title">
       <div class="wrap">
-        <div class="grid facts-grid">
-          <h2 id="practice-title" data-split>How I work</h2>
-          <ol class="facts-body steps" data-stagger>
-            <li><h3>Find the real problem</h3><p>Start with a person and a need. Understand what would make their work easier.</p></li>
-            <li><h3>Build the foundation</h3><p>Get the data, model and core behavior working together before adding layers.</p></li>
-            <li><h3>Make it feel simple</h3><p>Turn complex behavior into an interface that makes the next step clear.</p></li>
-            <li><h3>Ship, learn, refine</h3><p>Deploy it, document the decisions, and keep improving the experience.</p></li>
-          </ol>
+        <div class="section-head">
+          <h2 id="shelf-title" class="duo" data-split>Things I’ve shipped. <span class="dim">Each one is live.</span></h2>
+          <p class="lede" data-reveal>Drag, scroll sideways, or use the arrow keys.</p>
         </div>
-      </div>
-    </section>
-
-    <section class="section shelf-section" data-tone="ground" aria-labelledby="shelf-title">
-      <div class="wrap">
-        <div class="section-head grid">
-          <h2 id="shelf-title" data-split>Things I’ve shipped</h2>
-          <p data-reveal>Drag, scroll sideways, or use the arrow keys. Each one is live.</p>
-        </div>
-      </div>
-      <div class="shelf" tabindex="0" role="region" aria-label="Shipped projects, scrolls horizontally" data-lenis-prevent data-shelf>
-        <ul class="shelf-track">
-          <li class="shelf-item">
-            <a class="frame" href="https://bindbench.vercel.app" target="_blank" rel="noopener noreferrer" draggable="false">
-              <span class="frame-bar"><span>bindbench.vercel.app</span><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span></span>
-              <img src="/img/bindbench.jpg" width="1280" height="720" alt="BindBench ranked table of compound predictions" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <p class="shelf-caption"><strong>BindBench</strong> Ranking compounds against protein targets.</p>
+        <ul class="shelf" tabindex="0" role="region" aria-label="Shipped projects, scrolls horizontally" data-lenis-prevent data-shelf>
+          <li>
+            <article class="card">
+              <a class="card-shot" href="https://bindbench.vercel.app" target="_blank" rel="noopener noreferrer" draggable="false">
+                <span class="bar-top"><span>bindbench.vercel.app</span><span class="live">Live</span></span>
+                <img src="/img/bindbench.jpg" width="1280" height="720" alt="BindBench ranked table of compound predictions" loading="lazy" decoding="async" draggable="false">
+              </a>
+              <div class="card-copy"><h3>BindBench</h3><p>Ranking compounds against protein targets.</p></div>
+            </article>
           </li>
-          <li class="shelf-item">
-            <a class="frame" href="https://vrajesh-works.github.io/Stock-Screener/" target="_blank" rel="noopener noreferrer" draggable="false">
-              <span class="frame-bar"><span>vrajesh-works.github.io/Stock-Screener</span><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span></span>
-              <img src="/img/equity-terminal.jpg" width="1280" height="720" alt="Equity Terminal market monitor and securities table" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <p class="shelf-caption"><strong>Equity Terminal</strong> Valuation, health and momentum in one view.</p>
+          <li>
+            <article class="card">
+              <a class="card-shot" href="https://vrajesh-works.github.io/Stock-Screener/" target="_blank" rel="noopener noreferrer" draggable="false">
+                <span class="bar-top"><span>vrajesh-works.github.io/Stock-Screener</span><span class="live">Live</span></span>
+                <img src="/img/equity-terminal.jpg" width="1280" height="720" alt="Equity Terminal market monitor and securities table" loading="lazy" decoding="async" draggable="false">
+              </a>
+              <div class="card-copy"><h3>Equity Terminal</h3><p>Valuation, health and momentum in one view.</p></div>
+            </article>
           </li>
-          <li class="shelf-item">
-            <a class="frame" href="https://quant-dev.streamlit.app/" target="_blank" rel="noopener noreferrer" draggable="false">
-              <span class="frame-bar"><span>quant-dev.streamlit.app</span><span class="live-tag"><span class="live-dot" aria-hidden="true"></span>Live</span></span>
-              <img src="/img/sor-lab.jpg" width="1280" height="720" alt="SOR Lab order-routing dashboard" loading="lazy" decoding="async" draggable="false">
-            </a>
-            <p class="shelf-caption"><strong>SOR Lab</strong> How a smart router splits one order.</p>
+          <li>
+            <article class="card">
+              <a class="card-shot" href="https://quant-dev.streamlit.app/" target="_blank" rel="noopener noreferrer" draggable="false">
+                <span class="bar-top"><span>quant-dev.streamlit.app</span><span class="live">Live</span></span>
+                <img src="/img/sor-lab.jpg" width="1280" height="720" alt="SOR Lab order-routing dashboard" loading="lazy" decoding="async" draggable="false">
+              </a>
+              <div class="card-copy"><h3>SOR Lab</h3><p>How a smart router splits one order.</p></div>
+            </article>
           </li>
         </ul>
       </div>
     </section>
 
-    <section class="band" data-tone="lime" aria-labelledby="band-title">
+    <section class="contact" aria-labelledby="contact-title">
       <div class="wrap">
-        <h2 id="band-title">See what I’ve been building.</h2>
-        <div class="band-actions">
-          <a class="btn" href="/#work">Selected work <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
-          <a class="btn btn--ghost" href="mailto:nasit.v@northeastern.edu">Email me <svg class="icon" aria-hidden="true"><use href="#i-up-right"/></svg></a>
+        <h2 id="contact-title" class="duo" data-split>See what I’ve been building. <span class="dim">Or just say hi.</span></h2>
+        <div class="contact-pills" data-reveal>
+          <a class="pill pill--ink pill--lg" href="/#work">Selected work</a>
+          <span class="pill big-mail"><a href="mailto:nasit.v@northeastern.edu">nasit.v@northeastern.edu</a><button class="copy-btn" type="button" data-copy="nasit.v@northeastern.edu" hidden><svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg><span data-copy-label>Copy</span></button></span>
         </div>
+        <p class="sr" role="status" aria-live="polite" data-copy-status></p>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer on-dark">
+  <footer class="site-footer">
     <div class="wrap">
       <p>&copy; <span data-year>2026</span> Vrajesh Nasit</p>
-      <p class="footer-links"><a href="https://github.com/Vrajesh-works" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/vrajesh-nasit/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:nasit.v@northeastern.edu">Email</a></p>
+      <nav aria-label="Footer"><a href="https://github.com/Vrajesh-works" target="_blank" rel="noopener noreferrer">GitHub</a><a href="https://www.linkedin.com/in/vrajesh-nasit/" target="_blank" rel="noopener noreferrer">LinkedIn</a><a href="mailto:nasit.v@northeastern.edu">Email</a></nav>
     </div>
   </footer>
 </body>

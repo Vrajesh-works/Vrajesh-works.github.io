@@ -1,30 +1,58 @@
 /**
- * Split a plain-text element into word spans for a staggered reveal.
- * The unsplit text stays as the accessible name; the split words are hidden
- * from assistive technology. Only use on elements that contain text alone
- * (no links or inline markup).
+ * Word splitting for staggered reveals.
+ *
+ * Text nodes are wrapped word by word; element children (such as the muted
+ * `.dim` line of a two-tone heading) are kept and split recursively, so
+ * presentational markup survives. Do not use on elements that contain links
+ * or other interactive markup.
+ */
+function wrapNode(node: Node, out: HTMLElement[], hidden: boolean): void {
+  for (const child of Array.from(node.childNodes)) {
+    if (child.nodeType === Node.ELEMENT_NODE) {
+      wrapNode(child, out, hidden);
+      continue;
+    }
+    if (child.nodeType !== Node.TEXT_NODE) continue;
+
+    const parts = (child.textContent ?? "").split(/(\s+)/);
+    const frag = document.createDocumentFragment();
+    for (const part of parts) {
+      if (!part) continue;
+      if (/^\s+$/.test(part)) {
+        frag.appendChild(document.createTextNode(" "));
+        continue;
+      }
+      const clip = document.createElement("span");
+      clip.className = "w";
+      if (hidden) clip.setAttribute("aria-hidden", "true");
+      const inner = document.createElement("span");
+      inner.className = "wi";
+      inner.textContent = part;
+      clip.appendChild(inner);
+      frag.appendChild(clip);
+      out.push(inner);
+    }
+    child.replaceWith(frag);
+  }
+}
+
+/**
+ * Split an element that carries its own accessible text. The unsplit text
+ * becomes the element's aria-label and the word spans are hidden from
+ * assistive technology.
  */
 export function splitWords(el: HTMLElement): HTMLElement[] {
   const text = (el.textContent ?? "").replace(/\s+/g, " ").trim();
   if (!text) return [];
-
   el.setAttribute("aria-label", text);
-  el.textContent = "";
+  const out: HTMLElement[] = [];
+  wrapNode(el, out, true);
+  return out;
+}
 
-  const inner: HTMLElement[] = [];
-  text.split(" ").forEach((word, i, all) => {
-    const clip = document.createElement("span");
-    clip.className = "w";
-    clip.setAttribute("aria-hidden", "true");
-
-    const span = document.createElement("span");
-    span.className = "wi";
-    span.textContent = word;
-
-    clip.appendChild(span);
-    el.appendChild(clip);
-    if (i < all.length - 1) el.appendChild(document.createTextNode(" "));
-    inner.push(span);
-  });
-  return inner;
+/** Split an element that is already hidden from assistive technology. */
+export function wrapWords(el: HTMLElement): HTMLElement[] {
+  const out: HTMLElement[] = [];
+  wrapNode(el, out, false);
+  return out;
 }

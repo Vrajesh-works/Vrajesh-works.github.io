@@ -44,13 +44,13 @@ Name only. The user chose to drop the Krishna and peacock identity entirely (mon
 ## Evidence on Hand
 
 Five projects, with live links and source:
-- BindBench: protein-target and compound screening workbench (Next.js, TypeScript, PostgreSQL, Boltz-2). Live: bindbench.vercel.app. Source: Vrajesh-works/BindBench. Screenshot: assets/img/bindbench.jpg.
-- Equity Terminal: stock screener scoring a universe of 24 equities on valuation, financial health, and momentum (Python, JavaScript, yfinance). Live: vrajesh-works.github.io/Stock-Screener. Screenshot: assets/img/equity-terminal.jpg.
-- SOR Lab: smart order router lab using the Cont-Kukanov cost model against TWAP, VWAP, and Best-Ask baselines (Python, NumPy, Kafka, Streamlit). Live: quant-dev.streamlit.app. Screenshot: assets/img/sor-lab.jpg.
+- BindBench: protein-target and compound screening workbench (Next.js, TypeScript, PostgreSQL, Boltz-2). Live: bindbench.vercel.app. Source: Vrajesh-works/BindBench. Screenshot: public/img/bindbench.jpg.
+- Equity Terminal: stock screener scoring a universe of 24 equities on valuation, financial health, and momentum (Python, JavaScript, yfinance). Live: vrajesh-works.github.io/Stock-Screener. Screenshot: public/img/equity-terminal.jpg.
+- SOR Lab: smart order router lab using the Cont-Kukanov cost model against TWAP, VWAP, and Best-Ask baselines (Python, NumPy, Kafka, Streamlit). Live: quant-dev.streamlit.app. Screenshot: public/img/sor-lab.jpg.
 - Market Data Service: provider-based market data API (FastAPI, PostgreSQL, optional Kafka). Source only.
 - AI Study Assistant: questions, summaries, and quizzes from notes with source-linked answers (LangChain, ChromaDB, FastAPI). Source only.
 
-Absences that must not be fabricated: testimonials, customer logos, metrics, user counts, awards, resume contents beyond the roles above. A portrait exists at assets/img/vrajesh-portrait.webp.
+Absences that must not be fabricated: testimonials, customer logos, metrics, user counts, awards, resume contents beyond the roles above. A portrait exists at public/img/vrajesh-portrait.webp.
 
 ## Product Principles
 
