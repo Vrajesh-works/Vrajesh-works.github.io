@@ -1,0 +1,35 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "index.html"
+        ],
+        "createdAt": "2026-12-07T03:42:05.632Z",
+        "reason": "agent: full-bleed sections inset by .wrap padding clamp(20px,4vw,56px); verified in 1440 and 390 screenshots"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "about.html"
+        ],
+        "createdAt": "2026-12-07T03:42:05.802Z",
+        "reason": "agent: full-bleed sections inset by .wrap padding clamp(20px,4vw,56px); verified in 1440 and 390 screenshots"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "404.html"
+        ],
+        "createdAt": "2026-12-07T03:42:05.997Z",
+        "reason": "agent: full-bleed sections inset by .wrap padding clamp(20px,4vw,56px); verified in 1440 and 390 screenshots"
+      }
+    ]
+  }
+}
