@@ -178,7 +178,7 @@ summary{cursor:pointer;font-weight:700}
   <div class="wrap">
     <span class="eyebrow">Hi Berat, I'm Vrajesh. I applied for Member of Technical Staff.</span>
     <h1 id="h1">How I'd help <span class="wp wp--orange">Stoa</span> <span class="dim">build the market for AI hardware.</span></h1>
-    <p class="lede">Your job post asks for systems delivered to real users and for exacting standards around money and records. A resume is a weak way to show that, so I read your public pages the way an engineer joining the team would, then wrote down where I think the hard backend problems are and what I would build first. I only used public pages and I have no view of your code, so I may be wrong in places. Please tell me where.</p>
+    <p class="lede">The job post says you want people who care about money and records being right. I thought that would be easier to show than to claim, so I read your site, the FAQ and your launch post, and wrote down what I'd work on first. I haven't seen your code, so some of this is probably wrong or already done. If so, tell me.</p>
     <div class="cta">
       <a class="pill pill--ink pill--lg" href="#noticed">What I noticed</a>
       <a class="pill pill--lg" href="#plan">My first 90 days</a>
@@ -188,23 +188,23 @@ summary{cursor:pointer;font-weight:700}
 
 <section class="tint" id="noticed" aria-labelledby="h-noticed">
   <div class="wrap">
-    <span class="eyebrow">01 &middot; Reading it as an engineer</span>
-    <h2 id="h-noticed">Three things I noticed, <span class="dim">and why they are hard.</span></h2>
+    <span class="eyebrow">01 &middot; From your public pages</span>
+    <h2 id="h-noticed">Three things I'd <span class="dim">want to get right.</span></h2>
     <div class="grid g3" style="margin-top:34px">
       <article class="card">
-        <span class="tag">The core promise</span>
+        <span class="tag">Accepting a quote</span>
         <h3>"Accepting a quote creates a binding trade"</h3>
-        <p>That one sentence on your homepage is a lot of backend. An accept has to be safe to retry, only one quote can win a request, and the trade then moves through funded, shipped, delivered and settled without skipping or repeating a step. I would want every one of those steps written as a rule the database enforces, not only a rule the code follows.</p>
+        <p>Your homepage says it in one line, but the backend behind it is a lot. If a buyer double-clicks accept, or their connection drops and the client retries, they should still end up with exactly one trade. Two buyers shouldn't both win the same quote either. After that the trade goes funded, shipped, delivered, settled, and I'd want the database itself to refuse any other order of steps, not just the app code.</p>
       </article>
       <article class="card">
-        <span class="tag">Blind bidding</span>
-        <h3>Dealers bid blind, so isolation is a feature</h3>
-        <p>If dealers cannot see each other's quotes, that has to hold in every API response, export, log line and internal tool, not just in the main screen. It also needs an audit trail so you can show a dealer afterward that their quote stayed sealed. This is the kind of correctness that is invisible when it works and fatal when it does not.</p>
+        <span class="tag">Blind bids</span>
+        <h3>Dealers can't see each other's quotes</h3>
+        <p>That's easy to do on the main screen and easy to break everywhere else: an API response, a CSV export, a debug log, an admin page. I'd go through each place a quote shows up and check who can read it. I'd also keep a log of who looked at what, so you can prove to a dealer later that their bid stayed private.</p>
       </article>
       <article class="card">
-        <span class="tag">The price</span>
-        <h3>A reference price is only as good as its data</h3>
-        <p>Your homepage shows one number, $213,000 for a used 8-GPU H100 SXM5 server in November 2026. Behind it, price depends on model, condition, region, timing and quantity, and settled trades are your best data. I would want to see how many trades sit behind a number, how fresh they are, and how outliers and bad records are caught before they move the benchmark.</p>
+        <span class="tag">Reference price</span>
+        <h3>$213,000 for a used H100 server</h3>
+        <p>That's the number on your homepage for November. I wondered how many trades are behind a number like that and how recent they are. A price built from three trades last week is a different thing from one built from sixty over a quarter, and I think users would want to see which they're looking at.</p>
       </article>
     </div>
   </div>
@@ -212,28 +212,28 @@ summary{cursor:pointer;font-weight:700}
 
 <section id="plan" aria-labelledby="h-plan">
   <div class="wrap">
-    <span class="eyebrow">02 &middot; A proposal</span>
+    <span class="eyebrow">02 &middot; What I'd do</span>
     <h2 id="h-plan">My first <span class="dim">90 days.</span></h2>
     <div class="plan">
       <div class="step"><div class="when">Weeks 1 to 2</div><div>
-        <h3>Learn the money path, ship something small</h3>
-        <p>Trace one RFQ from request to settlement through the code and the database, and write down the rules that must always hold: one winning quote per request, settled amount equals accepted quote, no quote visible to a rival dealer. Ship one small fix in production in the first week so I learn deploys, review and monitoring before I touch anything risky.</p>
-        <p class="out">You'd get: a short design note listing the invariants, and a first merged change.</p>
+        <h3>Follow one trade end to end</h3>
+        <p>Pick a single RFQ and trace it from the request to settlement, in the code and in the database. Write down the rules that always have to be true, like one winning quote per request, the settled amount matching the accepted quote, and no dealer seeing another dealer's bid. I'd also ship one small fix early, so I've been through your deploy and review process before touching anything risky.</p>
+        <p class="out">Output: a short doc of those rules and one merged change.</p>
       </div></div>
       <div class="step"><div class="when">Weeks 3 to 5</div><div>
-        <h3>Make those rules checkable</h3>
-        <p>Turn the list into database constraints and a nightly reconciliation job that recomputes every trade's state and balance from the event history and flags any mismatch. Add idempotency keys on accept and award calls so a retried request cannot create a second trade. This is the same pattern I built in a payments ledger project, described below.</p>
-        <p class="out">You'd get: a daily report that says "0 mismatches" or points at the exact record, plus alerts that go to whoever is on call.</p>
+        <h3>Have the system check those rules itself</h3>
+        <p>Move the rules into database constraints where I can, and add a nightly job that rebuilds each trade's state from its history and compares it with what's stored. Accept and award calls would take an idempotency key so a retry can't create a second trade. I built the same thing in a small payments ledger (see below), so I know where it tends to go wrong.</p>
+        <p class="out">Output: a daily report that says everything matches, or names the exact record that doesn't, with an alert to whoever is on call.</p>
       </div></div>
       <div class="step"><div class="when">Month 2</div><div>
-        <h3>A price pipeline you can explain</h3>
-        <p>For Stoa Intelligence, build the Python and SQL pipeline from settled trades to reference prices: normalize SKU, condition, region and quantity, reject or quarantine bad records, flag outliers, and publish each price with its sample size and the date of the newest trade behind it. Keep the raw inputs next to the normalized rows so any number can be traced back, the way I store raw API responses in my market data service.</p>
-        <p class="out">You'd get: reference prices that carry their evidence, and a log of every record the pipeline refused and why.</p>
+        <h3>Make the price pipeline traceable</h3>
+        <p>For Stoa Intelligence, I'd write the Python and SQL that goes from settled trades to reference prices. It would clean up model, condition, region and quantity, set aside records that look wrong instead of silently dropping them, flag outliers, and publish each price along with how many trades are behind it and the date of the newest one. I'd keep the raw data next to the cleaned rows, like I do in my market data project, so any number can be traced back.</p>
+        <p class="out">Output: prices that show their evidence, and a list of everything the pipeline rejected and why.</p>
       </div></div>
       <div class="step"><div class="when">Month 3</div><div>
-        <h3>An internal tool for the messy inputs</h3>
-        <p>Your launch post says deals start as forwarded inventory lists and voice notes, and that three brokers can offer the same machines. I would build an internal tool that uses a language model API to turn a pasted list into a draft RFQ or inventory record, flags likely duplicates, and always asks a person to confirm before anything is saved. I would test it with a fixed set of real examples and track how often the draft is right, so changes to prompts or models never ship on a hunch.</p>
-        <p class="out">You'd get: faster intake for your ops team, with a number that says how reliable it is.</p>
+        <h3>A tool for the messy inputs</h3>
+        <p>Your launch post describes deals starting as forwarded inventory lists and voice notes, with the same machines offered by several brokers. I'd build an internal tool that takes a pasted list, uses an LLM API to draft the RFQ or inventory entry, points out likely duplicates, and waits for a person to confirm before saving anything. I'd keep a fixed set of real examples to test against, so I can tell whether a prompt or model change made things better or worse.</p>
+        <p class="out">Output: quicker intake for your ops team, plus a measured accuracy number.</p>
       </div></div>
     </div>
   </div>
@@ -242,14 +242,14 @@ summary{cursor:pointer;font-weight:700}
 <section class="tint" id="fit" aria-labelledby="h-fit">
   <div class="wrap">
     <span class="eyebrow">03 &middot; Why me</span>
-    <h2 id="h-fit">Why I think <span class="dim">I can do this.</span></h2>
-    <p class="lede">I'm a new grad (MS Information Systems at Northeastern, December 2026) with a Python and SQL background. Here's the work closest to the job.</p>
+    <h2 id="h-fit">What I've <span class="dim">built so far.</span></h2>
+    <p class="lede">I'm a new grad (MS Information Systems at Northeastern, December 2026). I work mostly in Python and SQL. These are the projects closest to the job.</p>
     <div class="map">
-      <div class="row"><div class="ask"><small>Python services, LLM APIs</small>Wave Life Sciences, Jan to Sep 2026</div><div class="ev"><p>On the SONAR team I built a Python agent service with FastAPI, LangGraph and LiteLLM that streams answers over SSE, checks the user's token on every request, and filters results by what each user may access. I compared eight agent frameworks before the team chose the stack.</p></div></div>
-      <div class="row"><div class="ask"><small>Money and ledgers</small>TallyForge</div><div class="ev"><p>A payments ledger where every transfer writes one balanced debit and credit, retries are safe through idempotency keys stored in the same transaction, events go out through a transactional outbox, and a daily job recomputes every balance from the journal. It is written in Java and Spring Boot, not Python, but the correctness habits are the ones you describe. <a href="https://github.com/Vrajesh-works/TallyForge" target="_blank" rel="noopener noreferrer">Source</a></p></div></div>
-      <div class="row"><div class="ask"><small>Python, SQL, pipelines</small>Market Data Service</div><div class="ev"><p>A FastAPI service that pulls prices from two providers behind one interface, keeps raw responses as JSONB next to normalized rows in PostgreSQL, streams events through Kafka, and still computes results from stored history when Kafka is down. <a href="https://github.com/Vrajesh-works/Market-Data-Service" target="_blank" rel="noopener noreferrer">Source</a></p></div></div>
-      <div class="row"><div class="ask"><small>Sealed data, rate limits</small>QuilrAI MCP gateway</div><div class="ev"><p>Four services with role checks, PII redaction that works across stream chunks, and a rate limiter that reserves token quota before a call and settles after. More of my work is at <a href="https://vrajesh-works.github.io/" target="_blank" rel="noopener noreferrer">vrajesh-works.github.io</a>. <a href="https://github.com/Vrajesh-works/QuilrAI_MCP" target="_blank" rel="noopener noreferrer">Source</a></p></div></div>
-      <div class="row gap"><div class="ask"><small>What I haven't done</small>The honest part</div><div class="ev"><p>I haven't run a live marketplace, held real customer funds, or carried an on-call pager for a production system. My payment work so far is integrating Stripe and PayPal and verifying payment status on the server. I'd expect to learn the on-call side quickly with a clear runbook and a patient teammate.</p></div></div>
+      <div class="row"><div class="ask"><small>Python services, LLM APIs</small>Wave Life Sciences, Jan to Sep 2026</div><div class="ev"><p>On the SONAR team I built a Python agent service using FastAPI, LangGraph and LiteLLM. It streams answers over SSE, checks the user's token on every request, and only returns results that user is allowed to see. Before the team picked the stack I compared eight agent frameworks.</p></div></div>
+      <div class="row"><div class="ask"><small>Money and ledgers</small>TallyForge</div><div class="ev"><p>A payments ledger where each transfer writes one balanced debit and credit. Retries are safe because the idempotency key is stored in the same transaction as the money movement, events leave through a transactional outbox, and a daily job recomputes every balance from the journal. It's in Java and Spring Boot rather than Python. <a href="https://github.com/Vrajesh-works/TallyForge" target="_blank" rel="noopener noreferrer">Source</a></p></div></div>
+      <div class="row"><div class="ask"><small>Python, SQL, pipelines</small>Market Data Service</div><div class="ev"><p>A FastAPI service that pulls prices from two providers behind one interface. Raw responses are stored as JSONB next to the cleaned rows in PostgreSQL, events go through Kafka, and if Kafka is down it computes results from stored history. <a href="https://github.com/Vrajesh-works/Market-Data-Service" target="_blank" rel="noopener noreferrer">Source</a></p></div></div>
+      <div class="row"><div class="ask"><small>Access control, rate limits</small>QuilrAI MCP gateway</div><div class="ev"><p>Four services with role checks, PII redaction that still works when the sensitive text is split across stream chunks, and a rate limiter that reserves token quota before a call and settles after. More of my work is on <a href="https://vrajesh-works.github.io/" target="_blank" rel="noopener noreferrer">my portfolio</a>. <a href="https://github.com/Vrajesh-works/QuilrAI_MCP" target="_blank" rel="noopener noreferrer">Source</a></p></div></div>
+      <div class="row gap"><div class="ask"><small>What I haven't done</small>Being straight about it</div><div class="ev"><p>I haven't run a live marketplace, held customer money, or been on call for a production system. My payments experience is integrating Stripe and PayPal and verifying payment status on the server. The on-call part is new to me and I'd want to learn it properly, with a runbook and someone to shadow at first.</p></div></div>
     </div>
   </div>
 </section>
@@ -258,8 +258,8 @@ summary{cursor:pointer;font-weight:700}
   <div class="wrap">
     <div class="contact">
       <span class="eyebrow" style="color:var(--code-mute)">Let's talk</span>
-      <h2 id="h-contact">Could we do <span class="dim">twenty minutes?</span></h2>
-      <p>If any of this is wrong or already built, I'd like to hear it. I'd also like to hear what the hardest backend problem on your plate is right now.</p>
+      <h2 id="h-contact">Got <span class="dim">twenty minutes?</span></h2>
+      <p>I'd like to hear what's wrong or already built, and what the hardest backend problem on your plate is right now.</p>
       <div class="cta">
         <a class="pill pill--lime pill--lg" href="mailto:vrajeshnasit252@gmail.com">vrajeshnasit252@gmail.com</a>
         <a class="pill pill--lg ghost" href="https://www.linkedin.com/in/vrajesh-nasit/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
